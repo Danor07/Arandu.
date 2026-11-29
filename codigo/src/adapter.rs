@@ -19,21 +19,98 @@ const CONSULTA_MAX_TERMINOS: usize = 64;
 
 /// Prefijo del canal de control dentro del chat. Solo se reconoce al principio
 /// del `prompt` de `UserPromptSubmit`, que el host marca como entrada de usuario.
-pub const PREFIJO_CONTROL: &str = "msp::";
+pub const PREFIJO_CONTROL: &str = "arandu::";
+/// El prefijo anterior sigue valiendo, con sus verbos en español.
+pub const PREFIJO_ANTERIOR: &str = "msp::";
+/// Un comando con barra del plugin llega al hook tal como se tipeó (`/arandu:use ID`),
+/// no con el cuerpo del comando expandido.
+pub const PREFIJO_BARRA: &str = "/arandu:";
 pub const AYUDA_CONTROL: &[&str] = &[
-    "msp:: estado",
-    "msp:: listar",
-    "msp:: crear NOMBRE",
-    "msp:: proyecto            (registra el cwd actual como raiz del proyecto)",
-    "msp:: usar ID             (vincula y enciende esta memoria en este chat)",
-    "msp:: apagar",
-    "msp:: predeterminado ID [solo_registro|memoria_activa] | msp:: predeterminado quitar",
-    "msp:: registrar ID        (enciende en modo solo registro: mide sin recuperar)",
-    "msp:: modo solo_registro | msp:: modo memoria_activa",
-    "msp:: tarea CLAVE         (selecciona tarea; no enciende la memoria)",
-    "msp:: tarea quitar",
-    "msp:: tareas              (lista las tareas del proyecto)",
+    "arandu status",
+    "arandu memories",
+    "arandu new NAME",
+    "arandu init                (registers the current folder as the project root)",
+    "arandu use ID              (links this memory to this chat and turns it on)",
+    "arandu record ID           (turns it on in record-only mode: captures, offers nothing)",
+    "arandu off",
+    "arandu default ID [record|active] | arandu default --drop",
+    "arandu mode record | arandu mode active",
+    "arandu task KEY            (selects a task; does not turn the memory on)",
+    "arandu task --drop",
+    "arandu tasks               (lists the project's tasks)",
+    "Also as slash commands (/arandu:use ID) and with a prefix (arandu:: use ID, or the old msp:: usar ID).",
 ];
+
+/// Verbo en inglés → verbo canónico (en español) y cantidad de argumentos que admite
+/// cuando la orden se escribe sin prefijo.
+const VERBOS: &[(&str, &str, std::ops::RangeInclusive<usize>)] = &[
+    ("status", "estado", 0..=0),
+    ("memories", "listar", 0..=0),
+    ("new", "crear", 1..=1),
+    ("init", "proyecto", 0..=0),
+    ("use", "usar", 1..=1),
+    ("record", "registrar", 1..=1),
+    ("off", "apagar", 0..=0),
+    ("default", "predeterminado", 1..=2),
+    ("mode", "modo", 1..=1),
+    ("task", "tarea", 1..=1),
+    ("tasks", "tareas", 0..=0),
+    ("help", "ayuda", 0..=0),
+];
+
+/// Pasa una orden con verbo y argumentos en inglés a la forma canónica. Lo que no
+/// reconoce queda igual: los verbos en español siguen valiendo detrás de un prefijo.
+fn canonica(orden: &str) -> String {
+    let mut palabras = orden.split_whitespace();
+    let Some(verbo) = palabras.next() else {
+        return String::new();
+    };
+    let verbo = VERBOS
+        .iter()
+        .find(|(ingles, ..)| *ingles == verbo)
+        .map_or(verbo, |(_, canonico, _)| canonico);
+    let mut salida = verbo.to_string();
+    for argumento in palabras {
+        salida.push(' ');
+        salida.push_str(match (verbo, argumento) {
+            ("modo" | "predeterminado", "record") => "solo_registro",
+            ("modo" | "predeterminado", "active") => "memoria_activa",
+            ("tarea" | "predeterminado", "--drop") => "quitar",
+            _ => argumento,
+        });
+    }
+    salida
+}
+
+/// La orden canónica si el prompt es una orden de control, en cualquiera de sus formas:
+/// `arandu use ID`, `/arandu:use ID`, `arandu:: use ID` o `msp:: usar ID`.
+///
+/// Sin prefijo, el prompt ENTERO tiene que ser una orden válida: una sola línea,
+/// `arandu`, un verbo conocido y la cantidad exacta de argumentos. Así «arandu use la
+/// memoria vieja para comparar» sigue siendo un mensaje para el modelo y no una orden.
+pub fn orden_de_prompt(prompt: &str) -> Option<String> {
+    let texto = prompt.trim_start();
+    if let Some(resto) = texto.strip_prefix(PREFIJO_ANTERIOR) {
+        return Some(resto.trim().to_string());
+    }
+    if let Some(resto) = texto
+        .strip_prefix(PREFIJO_CONTROL)
+        .or_else(|| texto.strip_prefix(PREFIJO_BARRA))
+    {
+        return Some(canonica(resto));
+    }
+    let texto = texto.trim_end();
+    if texto.contains(['\n', '\r']) {
+        return None;
+    }
+    let palabras: Vec<&str> = texto.split_whitespace().collect();
+    let [nombre, verbo, argumentos @ ..] = palabras.as_slice() else {
+        return None;
+    };
+    let (_, _, admite) = VERBOS.iter().find(|(ingles, ..)| ingles == verbo)?;
+    (*nombre == "arandu" && admite.contains(&argumentos.len()))
+        .then(|| canonica(&palabras[1..].join(" ")))
+}
 
 /// Longitud del delimitador impredecible del sobre.
 const SOBRE_NONCE: usize = 16;
@@ -277,10 +354,9 @@ impl Adapter {
         let orden = payload["prompt"]
             .as_str()
             .filter(|_| evento == "UserPromptSubmit")
-            .and_then(|p| p.trim_start().strip_prefix(PREFIJO_CONTROL));
+            .and_then(orden_de_prompt);
         if plataforma.control_por_prompt {
             if let Some(orden) = orden {
-                let orden = orden.to_string();
                 let respuesta = self.control_por_prompt(&instalacion, &sesion, cwd, &orden)?;
                 return Ok(Salida {
                     contexto: Some(respuesta),
@@ -305,7 +381,7 @@ impl Adapter {
             // Con la puerta apagada no se le escribe nada al modelo.
             if salida.contexto.is_none() && salida.informe["estado"] != "apagada" {
                 salida.contexto = Some(format!(
-                    "<msp:control estado=\"no ejecutado\">\nEn {} las ordenes {PREFIJO_CONTROL} no se aceptan \
+                    "<msp:control estado=\"no ejecutado\">\nEn {} las ordenes de arandu no se aceptan \
                      desde el chat: el host no garantiza que este texto lo haya tipeado el usuario. \
                      Usar la CLI: msp --control sesion-usar --sesion {sesion} --cwd DIR --memoria ID\n\
                      </msp:control>\n",
@@ -668,7 +744,7 @@ impl Adapter {
                 }
             }),
             otro => Err(anyhow::anyhow!(
-                "orden desconocida: {otro}; probar `{PREFIJO_CONTROL} ayuda`"
+                "orden desconocida: {otro}; probar `arandu help`"
             )),
         };
         let cuerpo = match resultado {

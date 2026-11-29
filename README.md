@@ -19,15 +19,22 @@ Cada chat nace **apagado**: instalar Arandu no captura nada hasta que vos vincul
 
 ## Inicio rápido
 
-Hace falta Rust estable y un compilador de C (SQLite se compila con el proyecto).
+Se desarrolla y se prueba en Linux (la CI corre en Ubuntu). Hace falta Rust estable y un compilador de C: SQLite se compila con el proyecto, no hay que instalar nada más.
 
 ```bash
-cd codigo
-cargo build --release --locked
-cargo test --locked --all-targets
+sudo apt install build-essential git curl          # Ubuntu o Debian
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+. "$HOME/.cargo/env"
+
+git clone https://github.com/Danor07/arandu-publico
+cd arandu-publico
+cargo install --path codigo --locked               # deja arandu y msp en ~/.cargo/bin
+arandu                                             # lista las órdenes
 ```
 
-Se compilan dos binarios del mismo programa: `arandu`, que acepta las órdenes cortas, y `msp`, el nombre anterior, que usan los hooks. Para tenerlos en el `PATH`: `cargo install --path codigo --locked`.
+Son dos binarios del mismo programa: `arandu`, que acepta las órdenes cortas, y `msp`, el nombre anterior, que usan los hooks. Si `arandu` no aparece, `~/.cargo/bin` no está en el `PATH`: abrí una terminal nueva o repetí `. "$HOME/.cargo/env"`.
+
+Los scripts `.ps1` de `codigo/` son demostraciones de las primeras entregas, escritas para PowerShell en Windows. No hacen falta para instalar ni para usar Arandu; en Linux lo mismo se comprueba con `cargo test --locked --all-targets` desde `codigo/`.
 
 ## Órdenes cortas
 
@@ -49,27 +56,32 @@ arandu inbox -s otro-chat             # lee lo pendiente
 
 ## Instalarlo en Claude Code
 
-Con el binario ya en el `PATH` (el `cargo install` de arriba), desde un chat:
+Con el binario ya en el `PATH` (el `cargo install` de arriba; `which msp` tiene que responder), desde un chat:
 
 ```text
 /plugin marketplace add Danor07/arandu-publico
 /plugin install arandu@arandu
 ```
 
-Abrí una sesión nueva para que cargue. Instalar no activa nada: cada chat nace apagado.
+Abrí una sesión nueva para que cargue. Instalar no activa nada: cada chat nace apagado. Si ya lo tenías instalado, actualizá las dos partes: `cargo install --path codigo --locked`, y en el chat `/plugin marketplace update arandu` seguido de `/plugin update arandu@arandu`.
 
-Dentro del chat, las órdenes empiezan con `msp::` y sólo valen si las tipeás vos:
+Claude Code tiene que arrancar con `~/.cargo/bin` en su `PATH`: los hooks llaman a `msp` por su nombre. Lanzado desde una terminal donde `which msp` responde, funciona. Si lo abrís desde otro lado y los hooks dan error, cerrá la sesión del escritorio y volvé a entrar (rustup agrega la ruta en `~/.profile`).
+
+Dentro del chat, las órdenes son las mismas palabras, y sólo valen si las tipeás vos:
 
 ```text
-msp:: crear mi-memoria      crea una memoria y muestra su ID
-msp:: proyecto              registra la carpeta actual como proyecto
-msp:: registrar ID          enciende en «solo registro»: captura, no ofrece nada
-msp:: usar ID               enciende la memoria activa: captura y ofrece antecedentes
-msp:: estado
-msp:: apagar
+arandu new mi-memoria       crea una memoria y muestra su ID
+arandu init                 registra la carpeta actual como proyecto
+arandu record ID            enciende en «solo registro»: captura, no ofrece nada
+arandu use ID               enciende la memoria activa: captura y ofrece antecedentes
+arandu status
+arandu off
+arandu help                 la lista completa
 ```
 
-Empezá por `registrar`: junta datos sin cambiar lo que hace el agente.
+El mensaje tiene que ser la orden y nada más: «arandu use me parece bien» es conversación, no una orden. También están como comandos con barra (`/arandu:use ID`, con autocompletado) y con prefijo (`arandu:: use ID`, o el anterior `msp:: usar ID`).
+
+Empezá por `record`: junta datos sin cambiar lo que hace el agente.
 
 ## Documentación
 

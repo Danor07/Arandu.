@@ -22,6 +22,8 @@ Rust estable con Cargo, rustfmt y Clippy. En Windows con toolchain MSVC se neces
 
 La entrega fija `rusqlite 0.40.2` y SQLite bundled `3.53.2` mediante `Cargo.lock`. Incluye la [corrección de corrupción de WAL](https://www.sqlite.org/changes.html) publicada en SQLite 3.51.3; una prueba impide retroceder a versiones anteriores a esa corrección. En este equipo se instalaron Rust 1.98.1 y MSVC Build Tools 2022 + Windows SDK desde el instalador oficial con firma digital válida de Microsoft. La instalación terminó con código 0 y no requirió reinicio.
 
+En Linux (Ubuntu o Debian: `sudo apt install build-essential` y Rust por rustup), dentro de esta carpeta, son los mismos cuatro comandos de `cargo` de abajo; es lo que corre la CI. Los bloques `powershell` y los scripts `.ps1` de este documento son de las primeras entregas, que se hicieron en Windows: quedan como registro de lo que se verificó entonces y no hacen falta para instalar ni para usar Arandu.
+
 Desde PowerShell, dentro de esta carpeta:
 
 ```powershell
@@ -510,7 +512,7 @@ o lo mismo desde la terminal, con `claude plugin marketplace add …` y `claude 
 
 El manifiesto del marketplace está en la raíz del repositorio, `.claude-plugin/marketplace.json`, y apunta al plugin en `codigo/claude-plugin`. Los hooks llaman a `msp` por su nombre, en **forma exec** (`command` más `args`): el host lo busca en el `PATH` y lo ejecuta sin shell, así que no hay problemas de comillas ni rutas del plugin que resolver. Por eso el binario se instala aparte: una instalación desde marketplace copia sólo la carpeta del plugin, y un binario compilado no viaja en ella.
 
-**Si `msp` no está en el `PATH`, cada hook falla** y Claude Code lo muestra como error del hook; no se captura nada. Se arregla instalando el binario; no hace falta reinstalar el plugin. Al actualizar Arandu hay que repetir el `cargo install`: el plugin y el binario se actualizan por separado.
+**Si `msp` no está en el `PATH`, cada hook falla** y Claude Code lo muestra como error del hook; no se captura nada. Se arregla instalando el binario; no hace falta reinstalar el plugin. El `PATH` que cuenta es el del proceso de Claude Code: en Linux, `cargo install` deja el binario en `~/.cargo/bin`, que rustup agrega en `~/.profile`; una terminal nueva ya lo tiene, y un Claude Code abierto desde el escritorio lo tiene recién después de cerrar la sesión y volver a entrar. Al actualizar Arandu hay que repetir el `cargo install`: el plugin y el binario se actualizan por separado.
 
 Para probar sin instalar nada globalmente, cargando el plugin sólo en una sesión:
 
@@ -524,9 +526,9 @@ Tres cosas que conviene saber:
 
 - **Habilitarlo es global**: los hooks pasan a ejecutarse en todos los chats de esta máquina. Sigue siendo seguro por diseño —cada chat nace apagado y no captura nada hasta que se vincula una memoria explícitamente— pero es una decisión del usuario, no un efecto colateral de instalar.
 - **En claude.ai (web) no funciona.** Los hooks son comandos locales y necesitan esta máquina.
-- **Lo verificado y lo que no.** Con Claude Code 2.1.332 en Linux: `claude plugin validate` aprueba el marketplace y el plugin, y agregar el marketplace e instalar `arandu@arandu` funciona en una configuración aislada. No se probó un chat real con el plugin instalado así, ni en Windows que `msp` sin extensión resuelva a `msp.exe` en la forma exec. La prueba manual anterior se hizo con el binario dentro del plugin, antes de este cambio.
+- **Lo verificado y lo que no.** Con Claude Code 2.1.332 en Linux: `claude plugin validate` aprueba el marketplace y el plugin; agregar el marketplace e instalar `arandu@arandu` desde GitHub funciona en una configuración aislada; y en sesiones reales (`claude -p` con `--plugin-dir`) los hooks corren con `msp` tomado del `PATH`, las órdenes del chat en sus tres formas cambian el estado, y un proyecto con predeterminado en solo registro capturó el prompt, dos herramientas y el cierre del turno. No se probó en Linux la recuperación de antecedentes entre dos chats reales (la prueba manual de seis pasos es de Windows, con 2.1.270), ni en Windows que `msp` sin extensión resuelva a `msp.exe` en la forma exec.
 
-Quien tenía el plugin instalado como `msp@msp-local` tiene que desinstalarlo e instalar `arandu@arandu`: cambió el nombre del plugin y el del marketplace. El comando del chat pasa de `/msp:memoria` a `/arandu:memoria`; las órdenes `msp::` no cambian.
+Quien tenía el plugin instalado como `msp@msp-local` tiene que desinstalarlo e instalar `arandu@arandu`: cambió el nombre del plugin y el del marketplace. El comando `/msp:memoria` ya no existe: lo reemplazan los comandos por verbo (`/arandu:use ID`); las órdenes `msp::` siguen valiendo.
 
 ### Dónde viven los datos
 
@@ -562,7 +564,18 @@ memoria --hook [--presupuesto-bytes N] [--informe ARCHIVO] [--sin-emitir] [--sin
 
 Opciones comunes: `--raiz-datos RUTA` (o `MSP_RAIZ`) e `--instalacion ID`. La sintaxis es inequívoca frente a la CLI histórica `memoria BASE ...`: **una BASE posicional nunca empieza con dos guiones**, así que `--control` y `--hook` no pueden confundirse con una ruta. Todos los comandos de las tandas 1–3 siguen funcionando igual sobre el archivo de una memoria.
 
-2. **Orden tipeada dentro del chat.** El prefijo `msp::` al principio del prompt:
+2. **Orden tipeada dentro del chat.** Desde el 29/11/2026 hay tres formas nuevas, con verbos en inglés, y la anterior sigue valiendo. Todas terminan en la misma orden canónica (`adapter::orden_de_prompt`):
+
+| Forma | Ejemplo | Cuándo es una orden |
+|---|---|---|
+| Sin símbolo | `arandu use ID` | Sólo si **todo el prompt**, de una sola línea, es `arandu`, un verbo conocido y la cantidad de argumentos que ese verbo admite. «arandu use me parece bien» sigue de largo como conversación. |
+| Con barra | `/arandu:use ID` | Siempre que el prompt empiece así. |
+| Con prefijo | `arandu:: use ID` | Siempre que el prompt empiece así. |
+| Anterior | `msp:: usar ID` | Siempre que el prompt empiece así; verbos en español, sin traducir. |
+
+Verbos: `status`, `memories`, `new NAME`, `init`, `use ID`, `record ID`, `off`, `default ID [record|active]` (o `default --drop`), `mode record|active`, `task KEY` (o `task --drop`), `tasks`, `help`. Con prefijo o con barra, un verbo desconocido se rechaza con un mensaje; sin símbolo no es una orden. La regla de la forma sin símbolo es estricta a propósito: un prompt que se toma por orden no se captura ni llega al modelo como pedido, así que ante la duda tiene que ganar la conversación. Su costo: `arandu status` tipeado para preguntarle algo al agente sobre el binario se ejecuta como orden.
+
+La forma anterior, con el prefijo `msp::` al principio del prompt:
 
 ```text
 msp:: estado
@@ -574,7 +587,7 @@ msp:: apagar
 msp:: predeterminado ID [solo_registro|memoria_activa]  (o: msp:: predeterminado quitar)
 ```
 
-3. **Slash command** `/arandu:memoria <orden>` (antes `/msp:memoria`), definido en `claude-plugin/commands/memoria.md` con `disable-model-invocation: true`. Su cuerpo se expande exactamente al texto de la forma 2, de modo que ambas rutas terminan en el mismo hook.
+3. **Comandos con barra**, uno por verbo: `claude-plugin/commands/{use,record,off,status,new,init,memories}.md`, con `disable-model-invocation: true`. Sirven para el autocompletado; la orden la ejecuta el hook. Con Claude Code 2.1.332 el hook `UserPromptSubmit` recibe el texto tal como se tipeó (`/arandu:use ID`), no el cuerpo del comando expandido: por eso el hook reconoce esa forma, y el cuerpo del comando sólo le dice al modelo que muestre el resultado y no ejecute nada. Los verbos sin archivo propio (`default`, `mode`, `task`, `tasks`, `help`) se usan con las otras formas. Antes era un solo comando, `/arandu:memoria <orden>`, que ya no existe.
 
 Un prompt de control **no se captura** como recuerdo y **no dispara recuperación**: devuelve el resultado como texto y nada más.
 
@@ -1495,4 +1508,4 @@ La regla de competencia de la entrega 6 **sigue contando los dos**: cambiarlo es
 
 **Sólo con el nombre `arandu`.** `msp` no reconoce los verbos: su forma histórica `msp BASE import …` toma el primer argumento como archivo de base, y una base llamada `log` o `best` tiene que seguir significando lo mismo. `arandu` y `msp` son el mismo programa (`src/bin/arandu.rs` incluye `main.rs`); los hooks instalados siguen llamando a `msp`.
 
-**Lo que no cambia y lo que falta.** Una opción desconocida se rechaza, igual que en la forma larga; el texto de `best`, `say` y `pass` viaja sin tocar. Los verbos y los mensajes de esta capa están en inglés; las salidas JSON siguen en español. Las órdenes que no tienen forma corta (tareas, episodios, snapshots, corridas) se usan por `--control`. Falta que el hook le deje la sesión al agente en `ARANDU_SESSION`: hoy hay que pasarla. Y falta el renombre técnico (órdenes `msp::`, variables `MSP_*`, sobre). `tests/cortas.rs` cubre cada verbo, los rechazos, dos propiedades de la traducción y una pasada completa con los dos binarios.
+**Lo que no cambia y lo que falta.** Una opción desconocida se rechaza, igual que en la forma larga; el texto de `best`, `say` y `pass` viaja sin tocar. Los verbos y los mensajes de esta capa están en inglés; las salidas JSON siguen en español. Las órdenes que no tienen forma corta (tareas, episodios, snapshots, corridas) se usan por `--control`. Falta que el hook le deje la sesión al agente en `ARANDU_SESSION`: hoy hay que pasarla. Y falta el resto del renombre técnico (variables `MSP_*`, sobre, hooks que llaman a `msp`); las órdenes del chat ya tienen su forma `arandu`. `tests/cortas.rs` cubre cada verbo, los rechazos, dos propiedades de la traducción y una pasada completa con los dos binarios.

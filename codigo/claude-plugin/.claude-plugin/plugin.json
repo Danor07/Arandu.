@@ -1,6 +1,6 @@
 {
   "name": "arandu",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Arandu: Memory of Dynamic Solutions. Memorias locales seleccionables por chat: captura los eventos que los hooks exponen y ofrece antecedentes del mismo proyecto. Necesita el binario msp en el PATH. Instalarlo no activa nada.",
   "keywords": [
     "memoria",
