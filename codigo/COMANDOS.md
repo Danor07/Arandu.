@@ -108,7 +108,26 @@ Una opción mal escrita se rechaza (`arandu say hola --activ` da `unknown option
 
 Tareas, episodios, snapshots, corridas y el resto se usan con la forma larga, que sigue funcionando: `arandu --control ORDEN --opcion valor`. La lista completa sale con `arandu --help`, y la referencia está en [`README.md`](README.md).
 
-Dentro de un chat de Claude Code, las órdenes siguen siendo las del nombre anterior (`msp:: usar ID`, `msp:: estado`), hasta que se haga el renombre técnico.
+## Dentro de un chat de Claude Code
+
+Las mismas palabras, tipeadas como mensaje. El mensaje tiene que ser la orden y nada más.
+
+```text
+arandu status                 qué memoria tiene este chat y en qué modo
+arandu memories
+arandu new mi-memoria
+arandu init                   registra la carpeta del chat como proyecto
+arandu record ID              solo registro: captura, no ofrece nada
+arandu use ID                 memoria activa: captura y ofrece antecedentes
+arandu off
+arandu default ID record      predeterminada del proyecto (o: active, o: arandu default --drop)
+arandu mode active            cambia el modo de este chat (o: record)
+arandu tasks
+arandu task CLAVE             (o: arandu task --drop)
+arandu help
+```
+
+También como comando con barra (`/arandu:use ID`) y con prefijo (`arandu:: use ID`, o el anterior `msp:: usar ID`). Ojo con una diferencia: en la terminal `arandu use ID` deja la memoria como predeterminada del proyecto; en el chat enciende ese chat.
 
 ## Para quien desarrolla
 
