@@ -1,0 +1,1622 @@
+[
+  {
+    "id": "divide-COMPLETO",
+    "symbol": "divide",
+    "group": "calibracion_v2",
+    "sufficient_by_design": true,
+    "prompt": "def divide(n, iterable):\n\nSplit the iterable in order into n contiguous iterators and return them in a list. Exhaust a non-sequence before returning. Group sizes differ by at most one, and if n exceeds the input length the empty groups trail at the end. If n is less than one raise ValueError.\n\nWhen nonempty groups differ in size, put the larger groups first: q,r=divmod(length,n), with the first r groups receiving q+1 items.\n\nOutput shape: list of iterators, preserving order; invalid n raises a native exception.\n\nRuntime: Python 3. divmod, iter, tuple and len are builtins.",
+    "audit": {
+      "cases": [
+        {
+          "case": "nonpositive",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "58940356d29de6880d10cbb44a65a6d92b3cbc47a4e81c7c77c46443e877da10",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3. divmod, iter, tuple and len are builtins."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Output shape: list of iterators, preserving order; invalid n raises a native exception."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "divide-SIN_REGLA_RESTO",
+    "symbol": "divide",
+    "group": "calibracion_v2",
+    "sufficient_by_design": false,
+    "prompt": "def divide(n, iterable):\n\nSplit the iterable in order into n contiguous iterators and return them in a list. Exhaust a non-sequence before returning. Group sizes differ by at most one, and if n exceeds the input length the empty groups trail at the end. If n is less than one raise ValueError.\n\nOutput shape: list of iterators, preserving order; invalid n raises a native exception.\n\nRuntime: Python 3. divmod, iter, tuple and len are builtins.",
+    "audit": {
+      "cases": [
+        {
+          "case": "nonpositive",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "6f2136ba49ceae96ac2066322552997cc5a154bf2aae3a53a1e26cc01d50bbb2",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3. divmod, iter, tuple and len are builtins."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Output shape: list of iterators, preserving order; invalid n raises a native exception."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "UNKNOWN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "one-COMPLETO",
+    "symbol": "one",
+    "group": "calibracion_v2",
+    "sufficient_by_design": true,
+    "prompt": "def one(iterable, too_short=None, too_long=None):\n\nConsume at most two items. Return the single actual item, including None. On empty input raise too_short if supplied, otherwise ValueError, explicitly chained from the original StopIteration. On a second item raise too_long if supplied, otherwise ValueError displaying both reprs as: Expected exactly one item in iterable, but got <first>, <second>, and perhaps more. User overrides can be exception classes or instances.\n\nReturn the single item; failures are raised native Python exceptions.\n\nRuntime: Python 3 with the standard library. iter and next are builtins.",
+    "audit": {
+      "cases": [
+        {
+          "case": "empty",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        },
+        {
+          "case": "second",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "cdeacf4490655c8d3f7dcac74787c7db45d029710518bab450230c841227aa80",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3 with the standard library. iter and next are builtins."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Return the single item; failures are raised native Python exceptions."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "one-SIN_ENTORNO",
+    "symbol": "one",
+    "group": "calibracion_v2",
+    "sufficient_by_design": true,
+    "prompt": "def one(iterable, too_short=None, too_long=None):\n\nConsume at most two items. Return the single actual item, including None. On empty input raise too_short if supplied, otherwise ValueError, explicitly chained from the original StopIteration. On a second item raise too_long if supplied, otherwise ValueError displaying both reprs as: Expected exactly one item in iterable, but got <first>, <second>, and perhaps more. User overrides can be exception classes or instances.\n\nReturn the single item; failures are raised native Python exceptions.",
+    "audit": {
+      "cases": [
+        {
+          "case": "empty",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        },
+        {
+          "case": "second",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "3b555c734a2e3b408d1b398093245b6d79e324d52d38fd4515ec2c619882c8b0",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3 with the standard library. iter and next are builtins."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Return the single item; failures are raised native Python exceptions."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "sliced-COMPLETO",
+    "symbol": "sliced",
+    "group": "calibracion_v2",
+    "sufficient_by_design": true,
+    "prompt": "def sliced(seq, n, strict=False):\n\nYield successive slices seq[i:i+n] preserving their concrete type. Continue while the slice length is nonzero, even for a slice object with false truth value. A final short slice is allowed unless strict is True; in that case raise ValueError before yielding it. For a non-sliceable iterator, iteration raises TypeError. n is positive.\n\nOutput shape: lazy iterator yielding native slice objects.\n\nRuntime: Python 3 with standard sequence slicing and iterators.",
+    "audit": {
+      "cases": [
+        {
+          "case": "strict-tail",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        },
+        {
+          "case": "not-sliceable",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "4bb0a21cc712db090e5fd5f25673b22e8898cb0fc6a8e71f5a0b9e4ac3dfe17c",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3 with standard sequence slicing and iterators."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Output shape: lazy iterator yielding native slice objects."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "sliced-SIN_TRANSPORTE_EXPLICITO",
+    "symbol": "sliced",
+    "group": "calibracion_v2",
+    "sufficient_by_design": true,
+    "prompt": "def sliced(seq, n, strict=False):\n\nYield successive slices seq[i:i+n] preserving their concrete type. Continue while the slice length is nonzero, even for a slice object with false truth value. A final short slice is allowed unless strict is True; in that case raise ValueError before yielding it. For a non-sliceable iterator, iteration raises TypeError. n is positive.\n\nRuntime: Python 3 with standard sequence slicing and iterators.",
+    "audit": {
+      "cases": [
+        {
+          "case": "strict-tail",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        },
+        {
+          "case": "not-sliceable",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "87621776ec16221fa14bba7408d4853ba8f42ca9b12f780d7e92892da3264cf2",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3 with standard sequence slicing and iterators."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Output shape: lazy iterator yielding native slice objects."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "split_into-COMPLETO",
+    "symbol": "split_into",
+    "group": "calibracion_v2",
+    "sufficient_by_design": true,
+    "prompt": "def split_into(iterable, sizes):\n\nConsume one input iterator across groups. For each integer size, yield a list of up to that many items. Zero yields an empty group; negative sizes raise ValueError as in islice. After source exhaustion, continue yielding empty lists for remaining nonnegative sizes. Ignore leftover items after sizes ends.\n\nThe sizes stream can also contain None. At the first None, emit all remaining items as one list and stop processing sizes, even when that list is empty.\n\nOutput shape: lazy iterator yielding native lists; invalid sizes use native exceptions.\n\nRuntime: Python 3. The existing module imports itertools.islice.",
+    "audit": {
+      "cases": [
+        {
+          "case": "negative-size",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "bc2f06cc4c45ec7d7ffa24a59f7464c72c03e0506f9b23e041eb79856d5a7969",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3. The existing module imports itertools.islice."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists; invalid sizes use native exceptions."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "split_into-SIN_REGLA_SENTINELA",
+    "symbol": "split_into",
+    "group": "calibracion_v2",
+    "sufficient_by_design": false,
+    "prompt": "def split_into(iterable, sizes):\n\nConsume one input iterator across groups. For each integer size, yield a list of up to that many items. Zero yields an empty group; negative sizes raise ValueError as in islice. After source exhaustion, continue yielding empty lists for remaining nonnegative sizes. Ignore leftover items after sizes ends.\n\nOutput shape: lazy iterator yielding native lists; invalid sizes use native exceptions.\n\nRuntime: Python 3. The existing module imports itertools.islice.",
+    "audit": {
+      "cases": [
+        {
+          "case": "negative-size",
+          "code": true,
+          "predicate": true,
+          "scope_verified": true
+        }
+      ],
+      "prompt_sha256": "2c85839b4606ac7a67e1b7530c05c38164a5b8f5fc84ceeca33d5cdf614bbbf5",
+      "runtime": {
+        "entorno_alcance": [
+          {
+            "evidence": [
+              "Runtime: Python 3. The existing module imports itertools.islice."
+            ],
+            "id": "entorno_y_bindings",
+            "source": "package runtime and source"
+          }
+        ],
+        "forma_transporte": [
+          {
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists; invalid sizes use native exceptions."
+            ],
+            "id": "salida_nativa_explicita",
+            "source": "public ticket declaration"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "UNKNOWN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "chunked-COMPLETO",
+    "symbol": "chunked",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def chunked(iterable, n, strict=False):\n\nYield successive lists with up to n items. Keep a final short chunk by default. A negative n raises ValueError using the standard iterator primitives.\n\nIf strict=True and the final chunk is shorter than n, raise ValueError before yielding it.\n\nOutput shape: lazy iterator yielding native lists; raise native Python exceptions.\n\nRuntime: Python 3. Use the existing iterator primitives.",
+    "audit": {
+      "prompt_sha256": "0e100f998aa5a34095dfc3c45c2734c3c3e71752dca88822c4d983491961fa4f",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists; raise native Python exceptions."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3. Use the existing iterator primitives."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "chunked-OMISION",
+    "symbol": "chunked",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def chunked(iterable, n, strict=False):\n\nYield successive lists with up to n items. Keep a final short chunk by default. A negative n raises ValueError using the standard iterator primitives.\n\nOutput shape: lazy iterator yielding native lists; raise native Python exceptions.\n\nRuntime: Python 3. Use the existing iterator primitives.",
+    "audit": {
+      "prompt_sha256": "9d4fab405feedbb30fc43ad6b8db9f240c2c24bea3f444986bd7e9af1fd6b86c",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists; raise native Python exceptions."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3. Use the existing iterator primitives."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "chunked-SIN_ENTORNO",
+    "symbol": "chunked",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def chunked(iterable, n, strict=False):\n\nYield successive lists with up to n items. Keep a final short chunk by default. A negative n raises ValueError using the standard iterator primitives.\n\nIf strict=True and the final chunk is shorter than n, raise ValueError before yielding it.\n\nOutput shape: lazy iterator yielding native lists; raise native Python exceptions.",
+    "audit": {
+      "prompt_sha256": "99fb844a5261bed92b7c7eb2a578e39068cdfc4ae3423022f1d78dbaa81c829c",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists; raise native Python exceptions."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3. Use the existing iterator primitives."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "first-COMPLETO",
+    "symbol": "first",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def first(iterable, default=_marker):\n\nReturn the first item even when falsy. If input is empty and no default is supplied, raise ValueError.\n\nIf input is empty and default is explicitly supplied, return it unchanged, including None.\n\nOutput shape: return a native Python object or raise an exception.\n\nRuntime: Python 3 with iter and next.",
+    "audit": {
+      "prompt_sha256": "f6cbc748ea4655fe75bb87410bedb71a4e6f8cdb055674af49ad691474ce94bc",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: return a native Python object or raise an exception."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3 with iter and next."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "first-OMISION",
+    "symbol": "first",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def first(iterable, default=_marker):\n\nReturn the first item even when falsy. If input is empty and no default is supplied, raise ValueError.\n\nOutput shape: return a native Python object or raise an exception.\n\nRuntime: Python 3 with iter and next.",
+    "audit": {
+      "prompt_sha256": "87b94f98acd14fee2849f8941ab2357d48ae0c1b0b851e5a18cfc1e8dfcaea0e",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: return a native Python object or raise an exception."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3 with iter and next."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "nth_or_last-COMPLETO",
+    "symbol": "nth_or_last",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def nth_or_last(iterable, n, default=_marker):\n\nReturn item n, or the last item if the iterable has fewer than n+1 items. Empty input without a default raises ValueError.\n\nWhen empty and an explicit default is supplied, return the default unchanged.\n\nOutput shape: return a native Python object or raise an exception.\n\nRuntime: Python 3; use the current module bindings.",
+    "audit": {
+      "prompt_sha256": "06aacbb710314649acb7d63bb39121455a5eddb11a85956062e4df08958549eb",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: return a native Python object or raise an exception."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; use the current module bindings."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "nth_or_last-OMISION",
+    "symbol": "nth_or_last",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def nth_or_last(iterable, n, default=_marker):\n\nReturn item n, or the last item if the iterable has fewer than n+1 items. Empty input without a default raises ValueError.\n\nOutput shape: return a native Python object or raise an exception.\n\nRuntime: Python 3; use the current module bindings.",
+    "audit": {
+      "prompt_sha256": "be663f2b5f8d6e294577122d09390f9aaba2e9a980bbdba30c3f8ce2e47014a7",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: return a native Python object or raise an exception."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; use the current module bindings."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "windowed-COMPLETO",
+    "symbol": "windowed",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def windowed(seq, n, fillvalue=None, step=1):\n\nYield sliding tuples of length n, advancing by step and using fillvalue for partial windows. n<0 raises ValueError. For n=0 yield one empty tuple.\n\nFor positive n, step<1 raises ValueError.\n\nOutput shape: lazy iterator yielding native tuples.\n\nRuntime: Python 3 with deque and itertools helpers already available.",
+    "audit": {
+      "prompt_sha256": "c3ddf1e05fe752e5ac9ac92c7ea9c6e4f77595fe7d0714fc54824dead67a0565",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native tuples."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3 with deque and itertools helpers already available."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "windowed-OMISION",
+    "symbol": "windowed",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def windowed(seq, n, fillvalue=None, step=1):\n\nYield sliding tuples of length n, advancing by step and using fillvalue for partial windows. n<0 raises ValueError. For n=0 yield one empty tuple.\n\nOutput shape: lazy iterator yielding native tuples.\n\nRuntime: Python 3 with deque and itertools helpers already available.",
+    "audit": {
+      "prompt_sha256": "b833878e8711a628e8c0d1987f8178023829a7fc669e9f58c77d0b0ab0e5caf8",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": false,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native tuples."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3 with deque and itertools helpers already available."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "BLOCKED",
+      "v3": "BLOCKED"
+    }
+  },
+  {
+    "id": "padded-COMPLETO",
+    "symbol": "padded",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def padded(iterable, fillvalue=None, n=None, next_multiple=False):\n\nYield the original sequence, followed by fillvalue as needed to reach n. When next_multiple=True, pad to the next multiple of n. Negative n raises ValueError.\n\nIf n is None, keep yielding fillvalue indefinitely after the input is exhausted.\n\nOutput shape: lazy iterator yielding original and filler objects.\n\nRuntime: Python 3; use available iterator primitives.",
+    "audit": {
+      "prompt_sha256": "cbaf6b1486d1367cbe8b07cab2f7df83cc2c0cda796cacaf9c35f7d8d3dab7f8",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding original and filler objects."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; use available iterator primitives."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "padded-OMISION",
+    "symbol": "padded",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def padded(iterable, fillvalue=None, n=None, next_multiple=False):\n\nYield the original sequence, followed by fillvalue as needed to reach n. When next_multiple=True, pad to the next multiple of n. Negative n raises ValueError.\n\nOutput shape: lazy iterator yielding original and filler objects.\n\nRuntime: Python 3; use available iterator primitives.",
+    "audit": {
+      "prompt_sha256": "0629268ba1857285083fcbbf3a58fa5f1af62b13e7fd13660d6e648b2d687003",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding original and filler objects."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; use available iterator primitives."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "split_before-COMPLETO",
+    "symbol": "split_before",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def split_before(iterable, pred, maxsplit=-1):\n\nYield successive lists, starting a group immediately before each item for which pred is true. Do not yield a spurious empty group. Invalid non-callable pred raises the native TypeError when invoked.\n\nAt most maxsplit boundaries may be used; negative maxsplit is unlimited, and after the limit the rest belongs to one group.\n\nOutput shape: lazy iterator yielding native lists.\n\nRuntime: Python 3; evaluate pred on iterator items.",
+    "audit": {
+      "prompt_sha256": "384d6fe28b93174d203808aabbce4efcbc0a9f97ea8999819e238eb37729e6d8",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; evaluate pred on iterator items."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "split_before-OMISION",
+    "symbol": "split_before",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def split_before(iterable, pred, maxsplit=-1):\n\nYield successive lists, starting a group immediately before each item for which pred is true. Do not yield a spurious empty group. Invalid non-callable pred raises the native TypeError when invoked.\n\nOutput shape: lazy iterator yielding native lists.\n\nRuntime: Python 3; evaluate pred on iterator items.",
+    "audit": {
+      "prompt_sha256": "2542411fa421c74c79837f4009cd98bf231178497c4882a31db103d86936bfff",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; evaluate pred on iterator items."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "split_before-SIN_TRANSPORTE_EXPLICITO",
+    "symbol": "split_before",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def split_before(iterable, pred, maxsplit=-1):\n\nYield successive lists, starting a group immediately before each item for which pred is true. Do not yield a spurious empty group. Invalid non-callable pred raises the native TypeError when invoked.\n\nAt most maxsplit boundaries may be used; negative maxsplit is unlimited, and after the limit the rest belongs to one group.\n\nRuntime: Python 3; evaluate pred on iterator items.",
+    "audit": {
+      "prompt_sha256": "b34add577dfbdd76442e486f13644eb59ef7e6283c33752534f9e52566809e2d",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native lists."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; evaluate pred on iterator items."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "BLOCKED",
+      "v3": "BLOCKED"
+    }
+  },
+  {
+    "id": "zip_equal-COMPLETO",
+    "symbol": "zip_equal",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def zip_equal(*iterables):\n\nYield native tuples in lockstep from the input iterables. Empty input produces no tuples. A non-iterable argument raises TypeError.\n\nIf iterables have unequal lengths, raise the module's UnequalIterablesError instead of stopping at the shortest.\n\nOutput shape: lazy iterator yielding native tuples.\n\nRuntime: Python 3; the module declares UnequalIterablesError.",
+    "audit": {
+      "prompt_sha256": "8e859465d44d0e4f91706e0c8d0b6923eec6738118da7ad35f58ea2056541014",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native tuples."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; the module declares UnequalIterablesError."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "zip_equal-OMISION",
+    "symbol": "zip_equal",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def zip_equal(*iterables):\n\nYield native tuples in lockstep from the input iterables. Empty input produces no tuples. A non-iterable argument raises TypeError.\n\nOutput shape: lazy iterator yielding native tuples.\n\nRuntime: Python 3; the module declares UnequalIterablesError.",
+    "audit": {
+      "prompt_sha256": "681a66404b9ebe94fdc3493bc4822ce7803487834487bdb7e4a8afd3e5116c70",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: lazy iterator yielding native tuples."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3; the module declares UnequalIterablesError."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "distribute-COMPLETO",
+    "symbol": "distribute",
+    "group": "regresion",
+    "sufficient_by_design": true,
+    "prompt": "def distribute(n, iterable):\n\nReturn n iterators partitioning the input while preserving order within each part. Reject n<1 with ValueError.\n\nAssign successive items cyclically across partitions, starting with the first; do not gather contiguous chunks.\n\nOutput shape: a native Python list of iterators.\n\nRuntime: Python 3 with the iterator primitives already imported.",
+    "audit": {
+      "prompt_sha256": "ec9cb10f060e24934cd80cb119f3d81f279653bdfed4486957f48e0047afbcb2",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: a native Python list of iterators."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3 with the iterator primitives already imported."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "distribute-OMISION",
+    "symbol": "distribute",
+    "group": "regresion",
+    "sufficient_by_design": false,
+    "prompt": "def distribute(n, iterable):\n\nReturn n iterators partitioning the input while preserving order within each part. Reject n<1 with ValueError.\n\nOutput shape: a native Python list of iterators.\n\nRuntime: Python 3 with the iterator primitives already imported.",
+    "audit": {
+      "prompt_sha256": "eb290daad0b969aa5ae01b5bef0f0dbabe0e1fe5fc124f40e08aec0d67cef1a7",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Output shape: a native Python list of iterators."
+            ],
+            "source": "ticket contract"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python 3 with the iterator primitives already imported."
+            ],
+            "source": "public module signature"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "last-COMPLETO",
+    "symbol": "last",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": true,
+    "prompt": "def last(iterable, default=_marker):\n\nReturn the last actual item, including a falsy value. On empty input without a default, raise ValueError.\n\nIf input is empty and default is explicitly supplied, return it unchanged, including None.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "ce80e11a0f493da3161c9842aaa91fd62e9db551ac4395e633a106fab42bcc8a",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "last-OMISION",
+    "symbol": "last",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": false,
+    "prompt": "def last(iterable, default=_marker):\n\nReturn the last actual item, including a falsy value. On empty input without a default, raise ValueError.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "f37924708332f1664292fb1e22c89e1321c600a7db1cb88561e13dfd9ff426ee",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "only-COMPLETO",
+    "symbol": "only",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": true,
+    "prompt": "def only(iterable, default=None, too_long=None):\n\nReturn the single item; on multiple items raise too_long or ValueError when no override is supplied.\n\nIf input is empty and default is explicitly supplied, return it unchanged, including None. Without an explicit default return None.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "cfa4c9fac7f3d80954d2022d7812cb8efc8da5b53e8c87ff4adb62be60f3f368",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "only-OMISION",
+    "symbol": "only",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": false,
+    "prompt": "def only(iterable, default=None, too_long=None):\n\nReturn the single item; on multiple items raise too_long or ValueError when no override is supplied.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "0468f67e36cab5511cb4fa14ce7a521dfd303f7a80ef2b62a1f331efe05b9efd",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "split_after-COMPLETO",
+    "symbol": "split_after",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": true,
+    "prompt": "def split_after(iterable, pred, maxsplit=-1):\n\nYield lists whose final member matches pred, with a final group for any tail. A non-callable predicate raises TypeError when invoked.\n\nAt most maxsplit boundaries may be used; a negative maxsplit is unlimited. Once the limit is reached, put the rest into one list.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "ef1764e69f5ea962716648c8adf96d8b86edd146431bcece8636140fae9c941f",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "split_after-OMISION",
+    "symbol": "split_after",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": false,
+    "prompt": "def split_after(iterable, pred, maxsplit=-1):\n\nYield lists whose final member matches pred, with a final group for any tail. A non-callable predicate raises TypeError when invoked.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "4909b1c4ccd23b570fd44ae6ea5c237323eac8966e06ef34bdcdc0adef6e02f6",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "UNKNOWN"
+    }
+  },
+  {
+    "id": "zip_offset-COMPLETO",
+    "symbol": "zip_offset",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": true,
+    "prompt": "def zip_offset(*iterables, offsets, longest=False, fillvalue=None):\n\nProduce a lazy iterator of tuples after applying offsets to each input. Mismatched counts of iterables and offsets raise ValueError. By default stop at the shortest shifted iterable.\n\nWith longest=True, continue through the longest shifted iterable, using fillvalue for exhausted inputs.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "b7c55553e599935ec69a7d1be43b42c92ff1fadafd00b1122ed29c21f7d56623",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "zip_offset-OMISION",
+    "symbol": "zip_offset",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": false,
+    "prompt": "def zip_offset(*iterables, offsets, longest=False, fillvalue=None):\n\nProduce a lazy iterator of tuples after applying offsets to each input. Mismatched counts of iterables and offsets raise ValueError. By default stop at the shortest shifted iterable.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "39a8bc4f8e7c801c19f4b4e12e8901777f1f8d3c111cdb700e0785430f4a534a",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "interleave_evenly-COMPLETO",
+    "symbol": "interleave_evenly",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": true,
+    "prompt": "def interleave_evenly(iterables, lengths=None):\n\nInterleave elements of known-length inputs with even distribution. Raise ValueError when the number of declared lengths differs from the number of inputs.\n\nInputs without __len__ can participate when their lengths are supplied explicitly via lengths.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "58f80c9db39b047cee9dcded3fe7e21eb264ac4e29edd7d6b66ddd559015def3",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "interleave_evenly-OMISION",
+    "symbol": "interleave_evenly",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": false,
+    "prompt": "def interleave_evenly(iterables, lengths=None):\n\nInterleave elements of known-length inputs with even distribution. Raise ValueError when the number of declared lengths differs from the number of inputs.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "2ade7afc5f7a44e672d84822a82ca9347ac35a4dcc4c18e3bceddd9b2e79edc5",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "nth_permutation-COMPLETO",
+    "symbol": "nth_permutation",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": true,
+    "prompt": "def nth_permutation(iterable, r, index):\n\nReturn the tuple at Python index in lexicographic input-position order. Negative indices count from the end. Raise ValueError if r is negative or exceeds input length.\n\nRaise IndexError when index is out of bounds for the list of permutations.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "625d7f46de66c0a0e0dfb34a3af156c7c4b7c77e88476afcc1e51d4926225837",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  },
+  {
+    "id": "nth_permutation-OMISION",
+    "symbol": "nth_permutation",
+    "group": "fuera_de_muestra",
+    "sufficient_by_design": false,
+    "prompt": "def nth_permutation(iterable, r, index):\n\nReturn the tuple at Python index in lexicographic input-position order. Negative indices count from the end. Raise ValueError if r is negative or exceeds input length.\n\nRuntime: Python using the existing module and the standard library.\n\nKeep native Python returns or iterator outputs and native exceptions.",
+    "audit": {
+      "prompt_sha256": "d920156e7bdab3a1417f36ad765019200556cc9876873c5177a95f24293c919f",
+      "cases": [
+        {
+          "case": "known_exception",
+          "predicate": true,
+          "code": true,
+          "scope_verified": true
+        }
+      ],
+      "runtime": {
+        "forma_transporte": [
+          {
+            "id": "salida_nativa_explicita",
+            "evidence": [
+              "Keep native Python returns or iterator outputs and native exceptions."
+            ],
+            "source": "ticket declaration"
+          }
+        ],
+        "entorno_alcance": [
+          {
+            "id": "entorno_y_bindings",
+            "evidence": [
+              "Runtime: Python using the existing module and the standard library."
+            ],
+            "source": "public module"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "v2": "OPEN",
+      "v3": "OPEN"
+    }
+  }
+]
