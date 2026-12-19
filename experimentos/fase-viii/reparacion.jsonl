@@ -1,0 +1,10 @@
+{"name": "dotproduct", "imports": ["import operator"], "accepted": true, "seconds": 0.11988872099982473, "exclusion": "", "ok": true}
+{"name": "factor", "imports": ["import math"], "accepted": true, "seconds": 0.11977175599986367, "exclusion": "", "ok": false}
+{"name": "partition", "imports": ["import operator"], "accepted": true, "seconds": 0.12096645699989494, "exclusion": "", "ok": true}
+{"name": "polynomial_derivative", "imports": ["import operator"], "accepted": true, "seconds": 0.11976917300012246, "exclusion": "", "ok": true}
+{"name": "polynomial_from_roots", "imports": ["import operator"], "accepted": true, "seconds": 0.16889065700001993, "exclusion": "", "ok": false}
+{"name": "reshape", "imports": [], "accepted": false, "seconds": 0, "exclusion": "", "ok": null}
+{"name": "sieve", "imports": ["import math"], "accepted": true, "seconds": 0.16843620199983889, "exclusion": "referencia o máscara", "ok": null}
+{"name": "subslices", "imports": ["import operator"], "accepted": true, "seconds": 0.119971077999935, "exclusion": "", "ok": true}
+{"name": "tail", "imports": ["from collections.abc import Sized"], "accepted": true, "seconds": 0.11849175799989098, "exclusion": "", "ok": true}
+{"name": "unique_justseen", "imports": ["import operator"], "accepted": true, "seconds": 0.11979009199990287, "exclusion": "", "ok": true}
