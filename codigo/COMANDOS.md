@@ -104,7 +104,7 @@ Tareas, episodios, snapshots, corridas y el resto se usan con la forma larga, qu
 
 ## Dentro de un chat de Claude Code
 
-Las mismas palabras, tipeadas como mensaje. El mensaje tiene que ser la orden y nada más.
+Escribí solo la orden, sin la explicación. En una sesión apagada, `record ID` y `use ID` eligen el modo inicial. Si la sesión ya está encendida, esas órdenes conservan el modo de la misma memoria. Usá `arandu mode record` o `arandu mode active` para modificarlo y confirmá el resultado con `arandu status`.
 
 ```text
 arandu status                 qué memoria tiene este chat y en qué modo
@@ -115,7 +115,8 @@ arandu record ID              solo registro: captura, no ofrece nada
 arandu use ID                 memoria activa: captura y ofrece antecedentes
 arandu off
 arandu default ID record      predeterminada del proyecto (o: active, o: arandu default --drop)
-arandu mode active            cambia el modo de este chat (o: record)
+arandu mode active            habilita la recuperación
+arandu mode record            vuelve a solo registro
 arandu tasks
 arandu task CLAVE             (o: arandu task --drop)
 arandu help

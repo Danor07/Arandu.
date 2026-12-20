@@ -57,17 +57,19 @@ Los mensajes y resultados de herramientas pueden contener información sensible.
 
 Con `msp` en el PATH, desde la raíz de la copia descargada podés cargar el plugin solo para esa sesión con `claude --plugin-dir "$PWD/codigo/claude-plugin"`. Para instalarlo desde el catálogo consultá la [guía de integración](codigo/README.md#instalación).
 
-En el chat, enviá cada orden por separado. Usá el ID de una memoria disponible en ese entorno.
+Con la carpeta registrada como proyecto, enviá cada orden por separado. Si empezás desde cero, usá `arandu init` y luego `arandu new ejemplo` en el chat para obtener un ID en ese entorno.
 
 | Orden en el chat | Efecto |
 |---|---|
 | `arandu status` | Consulta el modo y la memoria de este chat. |
 | `arandu memories` | Lista las memorias disponibles. |
-| `arandu record ID` | Registra el chat sin ofrecer antecedentes. |
-| `arandu use ID` | Activa el registro y la recuperación en este chat. |
+| `arandu record ID` | Enciende una sesión apagada en solo registro. |
+| `arandu use ID` | Enciende una sesión apagada con registro y recuperación. |
+| `arandu mode record` | Cambia una sesión encendida a solo registro. |
+| `arandu mode active` | Habilita la recuperación en una sesión encendida. |
 | `arandu off` | Detiene la captura y recuperación futuras en este chat. |
 
-En la **terminal**, `arandu use ID` cambia el predeterminado del proyecto. En el **chat** afecta a la sesión actual. Apagar la captura conserva los registros anteriores y el contexto ya recibido.
+En la **terminal**, `arandu use ID` cambia el predeterminado del proyecto. En el **chat** afecta a la sesión actual. Si ya está encendida, repetir `use` o `record` con el mismo ID conserva su modo. Para cambiarlo usá `mode`. Para vincular otra memoria, abrí un chat nuevo. Apagar la captura conserva los registros anteriores y el contexto ya recibido.
 
 ## Resultados y límites
 

@@ -555,9 +555,9 @@ msp:: predeterminado ID [solo_registro|memoria_activa]  (o: msp:: predeterminado
 
 Un prompt de control **no se captura** como recuerdo y **no dispara recuperación**: devuelve el resultado como texto y nada más.
 
-#### Por qué el modelo no puede encender ni cambiar una memoria
+#### Qué controla el hook de chat
 
-El canal de control solo se reconoce en el campo `prompt` del hook `UserPromptSubmit`, que el host marca como texto tipeado por la persona. El modelo no produce ese evento; una salida de herramienta tampoco; un bloque de memoria recuperado se escribe al canal de contexto y nunca vuelve como `prompt`. La prueba `control_solo_entra_por_prompt_del_usuario_y_no_se_captura` envía exactamente `msp:: apagar` como `tool_response` y como `last_assistant_message`: ambos se guardan literalmente como contenido y **ninguno cambia el estado**. El slash command agrega `disable-model-invocation: true` por si el host lo expusiera al modelo. Si una versión del host dejara de distinguir la fuente, la CLI sigue siendo el camino autoritativo.
+El canal de control solo se reconoce en el campo `prompt` del hook `UserPromptSubmit`, que el host marca como texto tipeado por la persona. El modelo no produce ese evento; una salida de herramienta tampoco; un bloque de memoria recuperado se escribe al canal de contexto y nunca vuelve como `prompt`. La prueba `control_solo_entra_por_prompt_del_usuario_y_no_se_captura` envía exactamente `msp:: apagar` como `tool_response` y como `last_assistant_message`: ambos se guardan literalmente como contenido y **ninguno cambia el estado**. El slash command agrega `disable-model-invocation: true` por si el host lo expusiera al modelo. Esta protección depende del origen declarado por el host. Un proceso con acceso a la CLI y al directorio de datos puede modificar el estado directamente. Consultá los [límites de seguridad](../SECURITY.md).
 
 ### Precedencia y ciclo de vida de una sesión
 
@@ -810,6 +810,8 @@ Antes de escribir métricas se probó qué distingue realmente el capturador con
 Cada evento capturado declara ahora `metadatos.identidad_fuente`: `id_del_host` cuando el host aportó `prompt_id`, `tool_use_id` o `agent_id`, y `hash_payload` cuando hubo que derivarla. El informe cuenta cuántos cayeron en el segundo caso y, si hay alguno, no promete conteos exactos.
 
 ### Tres modos visibles
+
+Al encender una sesión apagada, `arandu record ID` y `arandu use ID` seleccionan el modo inicial. Con la sesión ya encendida, repetir cualquiera de estas órdenes para la misma memoria mantiene el modo actual. Para cambiarlo usá `arandu mode record` o `arandu mode active`.
 
 | Modo | Captura | Recupera | Cómo se entra |
 |---|---|---|---|
