@@ -1,0 +1,9 @@
+# VII · Recuperación localizada
+
+Antes de medir se fijan tres bloques con semillas 71, 83 y 97. Cada bloque contiene dos contratos recuperables (omisión y cambio), uno completo y uno incompleto sin fuente vigente. Son contratos sintéticos Draft 7 de validación plana con entradas de frontera. Se evalúan versiones antiguas distractoras. Se asume un inventario fiable de claves y huellas por versión, separado del índice y sin valores. Se omite una clave adicional en el inventario como control negativo separado de cobertura.
+
+BASELINE recibe el esquema visible. GRAPHIFY añade todas las versiones alcanzables por imports a dos saltos. GATED solo invoca si la evidencia visible coincide con el inventario. SELF-REPAIR ante discrepancia busca con el mismo grafo, sustituye solo claves verificadas y vuelve a auditar. Una sola ronda. Sin fuente fiable debe abstenerse. V3 congelada con adaptador de huellas nuevo. Control adicional de coste mediante ejecución directa con jsonschema sobre el esquema recuperado y comparación contra etiquetas independientes. Control estático de búsqueda lineal sin grafo.
+
+Se considera consistente la recuperación si en cada bloque recupera los dos casos reparables, preserva el completo y se abstiene sin fuente. Para declarar ventaja sobre un brazo exigimos más vectores correctos en cada bloque y cero regresiones en completos. Medir por separado exactitud sobre intentos y cobertura. Sin ampliar por conveniencia ni reintentar fallos. Control de inventario incompleto fuera de la matriz.
+
+Qwen4 8K local, contexto limpio, temperatura cero, semilla del laboratorio, 96 tokens y 100 s por llamada. Formato JSON restringido igual en todos los brazos. Cada vector debe coincidir íntegramente. Rotación de brazos. Las etiquetas se calculan después, fuera del enrutador. Sin detenerse por la puntuación. No se evalúa programación general. El coste inicial de crear y actualizar un inventario a mano queda fuera de la comparación.
