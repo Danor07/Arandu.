@@ -1,0 +1,13 @@
+bloque,politica,acierto,falso_positivo,falso_negativo,abstencion_correcta,consultas
+completa,CONFIRMA,25,1,3,1,69
+completa,SIN_PESO,25,1,3,1,69
+completa,REFUTA,25,1,3,1,69
+retirada,CONFIRMA,0,3,3,24,50
+retirada,SIN_PESO,0,3,3,24,50
+retirada,REFUTA,0,3,3,24,50
+cambio,CONFIRMA,0,6,0,13,35
+cambio,SIN_PESO,0,2,0,17,35
+cambio,REFUTA,0,2,0,17,35
+previo,CONFIRMA,6,7,0,17,65
+previo,SIN_PESO,6,7,0,17,65
+previo,REFUTA,6,7,0,17,65

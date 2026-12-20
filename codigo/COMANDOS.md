@@ -1,18 +1,10 @@
 # Comandos
 
-Todos son del binario `arandu`. Como en git: un verbo, y el proyecto y la memoria salen de la carpeta donde estás. `arandu` sin argumentos muestra la lista.
+[Instalación](../README.md) · [Referencia técnica](README.md) · [Seguridad](../SECURITY.md)
 
-```bash
-cargo install --path codigo --locked      # deja arandu (y msp, que usan los hooks) en el PATH
-```
+En la terminal, `arandu` sin argumentos muestra los verbos disponibles. El proyecto se deduce de la carpeta actual. La sección de [órdenes del chat](#dentro-de-un-chat-de-claude-code) usa un contexto diferente.
 
-Para probar sin tocar tus datos reales, usá otra carpeta de datos:
-
-```bash
-export MSP_RAIZ=/tmp/arandu-prueba        # PowerShell: $env:MSP_RAIZ = "$env:TEMP\arandu-prueba"
-```
-
-Todas las órdenes de esta página las ejecuté tal cual contra el binario. Las salidas son JSON.
+Para probar los comandos en Linux con una raíz de datos temporal, abrí otra terminal y ejecutá `export MSP_RAIZ="$(mktemp -d)"`. Si querés que un agente use esa misma raíz, inicialo desde esa terminal.
 
 ## Empezar un proyecto
 
@@ -25,7 +17,9 @@ arandu memories               # lista las memorias
 arandu project                # carpetas, roles y versión de las reglas
 ```
 
-`--record` captura sin ofrecer nada: es el modo para empezar. Sin `--record`, la memoria además ofrece antecedentes.
+`ID` es el valor de `memoria_id`. En una sesión nueva, `--record` habilita la captura sin ofrecer antecedentes. Sin esa opción la memoria también ofrece antecedentes. Los eventos provienen del adaptador del agente.
+
+Para quitar la asignación futura usá `arandu --control proyecto-predeterminado --raiz . --quitar` desde la raíz registrada. Las sesiones abiertas conservan su estado. Para detener una de ellas usá `arandu --control sesion-apagar --sesion ID_DE_SESION`.
 
 Un proyecto puede tener varias carpetas:
 
@@ -50,7 +44,7 @@ En la salida de `best`: `vigente.camino` (la secuencia y su neto de éxitos meno
 arandu blame            # rastrea el último commit como arreglo de un error; acepta un hash
 arandu links            # lista los vínculos propuestos
 arandu confirm 3        # sólo esto resta evidencia; una vez por vínculo, no se revierte
-arandu discard 3
+arandu discard 4        # alternativa para otro vínculo pendiente
 ```
 
 `blame` necesita un commit con un único padre. Para que haya algo que vincular, el commit señalado tiene que haberlo hecho un agente con la memoria encendida.
@@ -106,11 +100,11 @@ Una opción mal escrita se rechaza (`arandu say hola --activ` da `unknown option
 
 ## Lo que todavía no tiene forma corta
 
-Tareas, episodios, snapshots, corridas y el resto se usan con la forma larga, que sigue funcionando: `arandu --control ORDEN --opcion valor`. La lista completa sale con `arandu --help`, y la referencia está en [`README.md`](README.md).
+Tareas, episodios, snapshots, corridas y el resto se usan con la forma larga, que sigue funcionando: `arandu --control ORDEN --opcion valor`. Consultá la ayuda con `arandu --help`, y la referencia está en [`README.md`](README.md).
 
 ## Dentro de un chat de Claude Code
 
-Las mismas palabras, tipeadas como mensaje. El mensaje tiene que ser la orden y nada más.
+Escribí solo la orden, sin la explicación. En una sesión apagada, `record ID` y `use ID` eligen el modo inicial. Si la sesión ya está encendida, esas órdenes conservan el modo de la misma memoria. Usá `arandu mode record` o `arandu mode active` para modificarlo y confirmá el resultado con `arandu status`.
 
 ```text
 arandu status                 qué memoria tiene este chat y en qué modo
@@ -121,7 +115,8 @@ arandu record ID              solo registro: captura, no ofrece nada
 arandu use ID                 memoria activa: captura y ofrece antecedentes
 arandu off
 arandu default ID record      predeterminada del proyecto (o: active, o: arandu default --drop)
-arandu mode active            cambia el modo de este chat (o: record)
+arandu mode active            habilita la recuperación
+arandu mode record            vuelve a solo registro
 arandu tasks
 arandu task CLAVE             (o: arandu task --drop)
 arandu help

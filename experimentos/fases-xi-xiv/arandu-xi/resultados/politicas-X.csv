@@ -1,0 +1,9 @@
+tarea,GUARD,PROP,RETRY,REUSE,SEARCH
+all_equal,?,-1,-1,-1,-1
+apnumber,-1,-1,-1,-1,-1
+parse_int_list,?,1,-1,-1,1
+tail,?,1,1,1,-1
+ordinal,-1,-1,-1,-1,-1
+sliding_window,?,-1,-1,-1,1
+strip_ansi,?,1,1,1,1
+first_true,?,1,1,1,1

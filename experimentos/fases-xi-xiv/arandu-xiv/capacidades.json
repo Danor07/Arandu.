@@ -1,0 +1,106 @@
+[
+  {
+    "bytes": 338,
+    "key": "interval:strict",
+    "route": "llm",
+    "sha256": "35a8bbd091554f6847a76202ecda27f16ca6a5d824007a21528c259011625248",
+    "task": 1,
+    "verified_public": true
+  },
+  {
+    "bytes": 181,
+    "key": "balance:nonzero",
+    "route": "llm",
+    "sha256": "b9f5e86ad4032a2148a1babf7e5831274d8d6624653ce1faf8b59599f8b3b423",
+    "task": 2,
+    "verified_public": true
+  },
+  {
+    "bytes": 357,
+    "key": "window:max",
+    "route": "llm",
+    "sha256": "9880363412d1a6096bfe722821b92ab06fd1be18420da39cb482f14e230079bc",
+    "task": 3,
+    "verified_public": true
+  },
+  {
+    "bytes": 669,
+    "key": "interval:adjacent",
+    "route": "parameter",
+    "sha256": "62796136e5059d5f213586229b9b61319242abb41e6f7b212bb4feb93332cac3",
+    "task": 7,
+    "verified_public": true
+  },
+  {
+    "bytes": 338,
+    "key": "balance:positive",
+    "route": "adaptation",
+    "sha256": "2b121188deec54fc38cd865fd247dffd7ba24f7db63ab42515929b5b3518f3b7",
+    "task": 8,
+    "verified_public": true
+  },
+  {
+    "bytes": 1014,
+    "key": "compose:nonzero",
+    "route": "composition",
+    "sha256": "ff55180bbc8c63c6670568982da070ac1a1f8be294ae4c7ba28ada172f39a721",
+    "task": 9,
+    "verified_public": true
+  },
+  {
+    "bytes": 95,
+    "key": "rank:alphabetic",
+    "route": "llm",
+    "sha256": "bff8574a2e196b534192e6cc938d2acc228017ee517d6a0c9a5535bd7f2dc68e",
+    "task": 13,
+    "verified_public": true
+  },
+  {
+    "bytes": 548,
+    "key": "graph:directed",
+    "route": "llm",
+    "sha256": "e5406ab00ddd6aa797cdf267bac3eda3b5e9fffa32367e36dc7f13207b1822ad",
+    "task": 14,
+    "verified_public": true
+  },
+  {
+    "bytes": 354,
+    "key": "window:min",
+    "route": "llm",
+    "sha256": "fee25eb7cdcf2f68ed6f28ba66417ab8cfd73e91341342b60df31a9bec3af051",
+    "task": 15,
+    "verified_public": true
+  },
+  {
+    "bytes": 339,
+    "key": "balance:threshold",
+    "route": "adaptation",
+    "sha256": "5b4e41dd3f78080affbd3149d055cbc13de47807cbfb2aa266ebef15c784f06e",
+    "task": 19,
+    "verified_public": true
+  },
+  {
+    "bytes": 1013,
+    "key": "compose:positive",
+    "route": "composition",
+    "sha256": "70e24d62261b6b1262c349016525334baaced76a40200ae90ce41eef1ba82cc2",
+    "task": 20,
+    "verified_public": true
+  },
+  {
+    "bytes": 649,
+    "key": "graph:undirected",
+    "route": "llm",
+    "sha256": "29e4546d47b41af6e393a82805eb72fe88d5a00d42d48b82f4c5feabc67dbfb4",
+    "task": 25,
+    "verified_public": true
+  },
+  {
+    "bytes": 1014,
+    "key": "compose:threshold",
+    "route": "composition",
+    "sha256": "a3ed6bd600202ec9501ab3e6e64fa44a587476d531a5aca45e7aa87eaf2b7951",
+    "task": 26,
+    "verified_public": true
+  }
+]

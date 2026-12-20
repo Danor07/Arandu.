@@ -1,0 +1,38 @@
+{
+  "insumos": {
+    "arandu-v/runs/longitudinal/resultados.jsonl": "482e5de7cdda59c37cebc95d9a4ba6b82e01db1e8ebdcc8a033827e7411ccbe0",
+    "arandu-vi/runs/piloto/resultados.jsonl": "365b34697c21cca92ad9f6901a92cc13874423a7b605d242b7ed3424816436a2",
+    "arandu-vii/resultados.jsonl": "b0c652ea4cd7336c548d3f862d608fb89adb42d94cf8f5ece3ced29d3aac34e7",
+    "arandu-viii/validado/resultados.jsonl": "7cd82af1de3c183b10314e77c7c25ecba676b5555317ea6ff2c7a5a58366ae01",
+    "arandu-ix/resultados.jsonl": "8e5eda7124625e9d67ef8369fd92766846920ceeb230b8da0a7ae30d3d7add3f",
+    "arandu-x/dirigida/final/resultados.jsonl": "306504c4c4851160955cc501786bf4bd3b14d6c2ff08c9b218be002bd8b28d48",
+    "arandu-x/dirigida/plan/planes.json": "91f41c4d8ec27fb408df6270b23f9e1de794dab1e359aa757008db2e8dbfd6fa",
+    "arandu-viii/historia/historico.jsonl": "22eccb4768c79fcd6a864a98d56e270f0c0cbb10776519b035f2a1351d86b309",
+    "arandu-x/muestra/nuevas.jsonl": "dfb1a76fe6c2d3830933260a421a9fdd4183876afe7852ec432807c6fa7b5b90"
+  },
+  "versiones": {
+    "more_itertools": [
+      "arandu-x/dirigida/src/m",
+      "8c1a6ef241b51ff055e89219f050ccf4f15f37f6"
+    ],
+    "boltons": [
+      "arandu-x/dirigida/src/b",
+      "4332b35a278d694f30c99881faa61cde695c7a96"
+    ],
+    "toolz": [
+      "arandu-xi/toolz-publico",
+      "07f30a9c75e07a4b7095d0ec93ba4e963504f259"
+    ]
+  },
+  "metodo": {
+    "contraste.py": "42648a34875499b83d4156935c0da4bd45141f3b1244c1aeed245688afbcf7e2",
+    "datos.py": "16e787727b651492298419673eada19252171f563894630ecbcfd7a32c6f7933",
+    "ejecutar.py": "e43538515b10ee01d854b0ad5a97d79bc1988150f641d0ddaa4711f60ee63db2",
+    "evaluar.py": "564a99fc5ca0cb1543b12d45e797c0aaf3df8a1366343de8d64d4be3faae3434",
+    "informe.py": "46b7a9d803c30765d388cc3f11be843a27828d664d655eb0c38dad0a3039b430",
+    "sondas.py": "a75949bf6533cba2deaf56e8b1ae531a5cde4716dd670f1518d70b06e7b2a952",
+    "test_fase.py": "39c457a6af5ca968f814d7688fbcf527d2d6462d8a69a43ac950cbf2cff058f8",
+    "PROTOCOLO.md": "d91f4d8ea13e11b2b34de780560e850e37d16bb796426937bc71fe6a559a6847",
+    "EXTENSION.md": "dd7077989432ef9c8a19b3d3efea63b725fb5314b3d7e94a0e684cd1d866e326"
+  }
+}

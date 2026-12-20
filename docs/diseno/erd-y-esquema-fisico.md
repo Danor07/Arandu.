@@ -450,7 +450,7 @@ La API ofrece referencias compactas primero, eventos vecinos del mismo episodio 
 
 ### Alcance y decisiones
 
-El circuito de esta tanda es **problema → intento → solicitud con o sin memoria → acciones/salida → evaluación externa**. Su objetivo es producir evidencia reconstruible; no actualiza pesos, utilidad, condiciones ni agrupaciones. Implementado mediante [004_ejecucion_evaluacion.sql](codigo/migrations/004_ejecucion_evaluacion.sql) y [execution.rs](codigo/src/execution.rs). Las migraciones 001–003 y sus protecciones permanecen intactas. El modelo lógico siguiente es normativo; las restricciones físicas y contratos concretos se describen más abajo y en el README.
+El circuito de esta tanda es **problema → intento → solicitud con o sin memoria → acciones/salida → evaluación externa**. Su objetivo es producir evidencia reconstruible; no actualiza pesos, utilidad, condiciones ni agrupaciones. Implementado mediante [004_ejecucion_evaluacion.sql](../../codigo/migrations/004_ejecucion_evaluacion.sql) y [execution.rs](../../codigo/src/execution.rs). Las migraciones 001–003 y sus protecciones permanecen intactas. El modelo lógico siguiente es normativo; las restricciones físicas y contratos concretos se describen más abajo y en el README.
 
 - `paquete_recuperacion` y `recuperacion_entrega_instancia` describen preparación local. Sus nombres históricos no prueban recepción externa ni uso causal.
 - `evento_feedback` del esquema base exige recuperación y está orientado a versiones generales. Se conserva intacto. La evaluación de un intento, incluso sin memoria, se escribe en `evaluacion_ejecucion`. No crear recuperaciones o contextos ficticios ni duplicar cada evaluación en ambas tablas.
@@ -488,7 +488,7 @@ Consultas mínimas: reconstruir un intento; consultar exposición por llamada/pa
 
 ### Implementación física entregada
 
-Las cuatro entidades conservan los nombres del modelo lógico. [Migración 004](codigo/migrations/004_ejecucion_evaluacion.sql), sin alteraciones de las tablas anteriores:
+Las cuatro entidades conservan los nombres del modelo lógico. [Migración 004](../../codigo/migrations/004_ejecucion_evaluacion.sql), sin alteraciones de las tablas anteriores:
 
 - `ejecucion`: `id`, `intento_clave` UNIQUE, `proyecto`, `problema_instancia_id` FK, `grupo_evidencia`, `registrado_en`, `contrato_json`. El problema compartido no recibe automáticamente un enlace exclusivo.
 - `ejecucion_evento`: `instancia_id` PK/FK, `ejecucion_id` FK, `enlazado_en`, `contrato_json`; UNIQUE compuesto `(ejecucion_id,instancia_id)` como destino de las FKs de pertenencia.
@@ -505,7 +505,7 @@ La evaluación v1 está en `metadatos.evaluacion`, con referencia `evalua`. La p
 
 `record CONTRATO.json`, `attempt PROYECTO INTENTO`, `unexposed PROYECTO` y `exposures PROYECTO [--call LLAMADA] [--packet PAQUETE]` son la CLI pública. La reconstrucción incluye crudo, fechas fuente/enlace, orden por secuencia, llamadas, exposiciones, evaluaciones, hojas vigentes y referencias pendientes. Las hojas NULL no invalidan resultados conocidos anteriores en su cadena; el resumen conserva el último conocido y muestra conflictos entre cadenas independientes sin escoger ganador. No agrega métricas ni acredita utilidad.
 
-La [demo de ejecución](codigo/demo-ejecucion.ps1) usa una base nueva, un sumidero simulado y un verificador local real; conserva todos los archivos de replay. La suite agrega 12 pruebas a las 24 anteriores. No fue necesario relajar el modelo lógico ni los sellos de paquetes. Los [contratos y comandos completos](codigo/README.md#ejecución-exposición-y-evaluación-tanda-3) documentan límites y reproducción.
+La [demo de ejecución](../../codigo/demo-ejecucion.ps1) usa una base nueva, un sumidero simulado y un verificador local real; conserva todos los archivos de replay. La suite agrega 12 pruebas a las 24 anteriores. No fue necesario relajar el modelo lógico ni los sellos de paquetes. Los [contratos y comandos completos](../../codigo/README.md#ejecución-exposición-y-evaluación-tanda-3) documentan límites y reproducción.
 
 ### Acciones, grafos y soluciones generales: frontera de esta tanda
 
@@ -775,7 +775,7 @@ Las tres tablas son append-only. Insertar el resultado sella la cantidad de paso
 
 La comprobación se elige por su clave externa. El episodio documenta esa observación bajo su criterio. No agrega un voto ni afirma éxito global cuando existen otros resultados en conflicto. La definición corresponde al cierre, no se resuelve de nuevo al leer.
 
-El orden conserva la secuencia de fuente dentro de cada grupo. Entre grupos usa un orden estable por identidad; no afirma cronología entre chats. La duración reutiliza las ventanas de tarea. Tokens y reintentos quedan NULL porque la captura actual no permite medirlos. Las reglas del normalizador y los comandos están en [Episodios y normalización v1](codigo/README.md#episodios-y-normalización-v1).
+El orden conserva la secuencia de fuente dentro de cada grupo. Entre grupos usa un orden estable por identidad; no afirma cronología entre chats. La duración reutiliza las ventanas de tarea. Tokens y reintentos quedan NULL porque la captura actual no permite medirlos. Las reglas del normalizador y los comandos están en [Episodios y normalización v1](../../codigo/README.md#episodios-y-normalización-v1).
 
 No incluye cortes automáticos, secuencia mínima ni recuperación por tipo de objetivo.
 ## 11. Episodios automáticos desde listas
@@ -784,11 +784,11 @@ No incluye cortes automáticos, secuencia mínima ni recuperación por tipo de o
 
 Los pasos referencian capturas del mismo chat y proyecto. Tienen orden continuo y una unicidad global por instancia dentro de los episodios automáticos. La comprobación opcional referencia un paso del propio episodio y la última comprobación indicada en su cabecera. El sello verifica la cantidad de pasos y bloquea nuevas inserciones. Las cuatro tablas son append-only. La ausencia de resultado se conserva como ausencia de fila, no como éxito ni como fallo.
 
-Los episodios manuales siguen referenciando tareas y resultados externos. Los automáticos registran la última comprobación técnica reconocida dentro de un tramo. No son votos nuevos sobre aquellas tareas. Las reglas y la evidencia documental están en [Cortes automáticos](codigo/README.md#cortes-automáticos).
+Los episodios manuales siguen referenciando tareas y resultados externos. Los automáticos registran la última comprobación técnica reconocida dentro de un tramo. No son votos nuevos sobre aquellas tareas. Las reglas y la evidencia documental están en [Cortes automáticos](../../codigo/README.md#cortes-automáticos).
 
 ## 12. Secuencia mínima y caminos descartados: entrega 3
 
-`codigo/migrations/009_secuencias_minimas.sql` guarda una lectura derivada, sin modificar las migraciones 001–008 ni los episodios sellados. La tabla de reglas de `minima-conservadora-v1` está en [Secuencias mínimas](codigo/README.md#secuencias-mínimas). «Mínima» designa la reducción conservadora por esas reglas; no demuestra causalidad ni un mínimo global.
+`codigo/migrations/009_secuencias_minimas.sql` guarda una lectura derivada, sin modificar las migraciones 001–008 ni los episodios sellados. La tabla de reglas de `minima-conservadora-v1` está en [Secuencias mínimas](../../codigo/README.md#secuencias-mínimas). «Mínima» designa la reducción conservadora por esas reglas; no demuestra causalidad ni un mínimo global.
 
 | Tabla | Referencias y restricciones |
 |---|---|
@@ -800,7 +800,7 @@ Las tres tablas prohíben UPDATE y DELETE. Se construyen en una única transacci
 
 ## 13. Recuperación por objetivo: entrega 4
 
-`codigo/migrations/010_objetivos_y_vigente.sql` agrega el catálogo derivado y la trazabilidad de la vigente provisional. Las reglas, límites y comandos están en [Vigente provisional por tipo de objetivo](codigo/README.md#vigente-provisional-por-tipo-de-objetivo).
+`codigo/migrations/010_objetivos_y_vigente.sql` agrega el catálogo derivado y la trazabilidad de la vigente provisional. Las reglas, límites y comandos están en [Vigente provisional por tipo de objetivo](../../codigo/README.md#vigente-provisional-por-tipo-de-objetivo).
 
 | Entidad | Función |
 |---|---|

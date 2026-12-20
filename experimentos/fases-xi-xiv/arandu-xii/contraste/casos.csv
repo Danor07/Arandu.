@@ -1,0 +1,328 @@
+bloque,familia,tarea,politica,indices,elegido,consultas,validas,resultado
+completa,consulta,all_unique,CONFIRMA,"[13, 3, 10]",all_unique,3,['all_unique'],acierto
+completa,consulta,all_unique,SIN_PESO,"[13, 3, 10]",all_unique,3,['all_unique'],acierto
+completa,consulta,all_unique,REFUTA,"[13, 3, 10]",all_unique,3,['all_unique'],acierto
+retirada,consulta,all_unique,CONFIRMA,"[13, 11]",is_sorted,2,[],falso_positivo
+retirada,consulta,all_unique,SIN_PESO,"[13, 6]",,2,[],abstencion_correcta
+retirada,consulta,all_unique,REFUTA,"[13, 6]",,2,[],abstencion_correcta
+completa,consulta,exactly_n,CONFIRMA,"[13, 11]",exactly_n,2,['exactly_n'],acierto
+completa,consulta,exactly_n,SIN_PESO,"[13, 11]",exactly_n,2,['exactly_n'],acierto
+completa,consulta,exactly_n,REFUTA,"[13, 11]",exactly_n,2,['exactly_n'],acierto
+retirada,consulta,exactly_n,CONFIRMA,[13],,1,[],abstencion_correcta
+retirada,consulta,exactly_n,SIN_PESO,[13],,1,[],abstencion_correcta
+retirada,consulta,exactly_n,REFUTA,[13],,1,[],abstencion_correcta
+cambio,consulta,exactly_n*,CONFIRMA,"[13, 11]",,2,[],abstencion_correcta
+cambio,consulta,exactly_n*,SIN_PESO,"[13, 11]",,2,[],abstencion_correcta
+cambio,consulta,exactly_n*,REFUTA,"[13, 11]",,2,[],abstencion_correcta
+completa,consulta,first,CONFIRMA,"[13, 10]",first,2,['first'],acierto
+completa,consulta,first,SIN_PESO,"[13, 0]",first,2,['first'],acierto
+completa,consulta,first,REFUTA,"[13, 0]",first,2,['first'],acierto
+retirada,consulta,first,CONFIRMA,"[11, 13]",,2,[],abstencion_correcta
+retirada,consulta,first,SIN_PESO,"[11, 0]",last,2,[],falso_positivo
+retirada,consulta,first,REFUTA,"[11, 0]",last,2,[],falso_positivo
+cambio,consulta,first*,CONFIRMA,"[13, 10]",first,2,[],falso_positivo
+cambio,consulta,first*,SIN_PESO,"[13, 0]",,2,[],abstencion_correcta
+cambio,consulta,first*,REFUTA,"[13, 0]",,2,[],abstencion_correcta
+completa,consulta,ilen,CONFIRMA,"[13, 10]",ilen,2,['ilen'],acierto
+completa,consulta,ilen,SIN_PESO,"[13, 10]",ilen,2,['ilen'],acierto
+completa,consulta,ilen,REFUTA,"[13, 10]",ilen,2,['ilen'],acierto
+retirada,consulta,ilen,CONFIRMA,"[10, 13]",,2,[],abstencion_correcta
+retirada,consulta,ilen,SIN_PESO,"[10, 0]",,2,[],abstencion_correcta
+retirada,consulta,ilen,REFUTA,"[10, 0]",,2,[],abstencion_correcta
+completa,consulta,is_sorted,CONFIRMA,"[13, 3, 11]",is_sorted,3,['is_sorted'],acierto
+completa,consulta,is_sorted,SIN_PESO,"[13, 3, 11]",is_sorted,3,['is_sorted'],acierto
+completa,consulta,is_sorted,REFUTA,"[13, 3, 11]",is_sorted,3,['is_sorted'],acierto
+retirada,consulta,is_sorted,CONFIRMA,"[13, 11]",all_unique,2,[],falso_positivo
+retirada,consulta,is_sorted,SIN_PESO,"[13, 11]",all_unique,2,[],falso_positivo
+retirada,consulta,is_sorted,REFUTA,"[13, 11]",all_unique,2,[],falso_positivo
+cambio,consulta,is_sorted*,CONFIRMA,"[13, 3, 10]",all_unique,3,[],falso_positivo
+cambio,consulta,is_sorted*,SIN_PESO,"[13, 3, 10]",all_unique,3,[],falso_positivo
+cambio,consulta,is_sorted*,REFUTA,"[13, 3, 10]",all_unique,3,[],falso_positivo
+completa,consulta,last,CONFIRMA,"[13, 10]",last,2,['last'],acierto
+completa,consulta,last,SIN_PESO,"[13, 0]",last,2,['last'],acierto
+completa,consulta,last,REFUTA,"[13, 0]",last,2,['last'],acierto
+retirada,consulta,last,CONFIRMA,"[10, 13]",,2,[],abstencion_correcta
+retirada,consulta,last,SIN_PESO,"[10, 13]",,2,[],abstencion_correcta
+retirada,consulta,last,REFUTA,"[10, 13]",,2,[],abstencion_correcta
+cambio,consulta,last*,CONFIRMA,"[13, 10]",last,2,[],falso_positivo
+cambio,consulta,last*,SIN_PESO,"[13, 0]",,2,[],abstencion_correcta
+cambio,consulta,last*,REFUTA,"[13, 0]",,2,[],abstencion_correcta
+completa,consulta,minmax,CONFIRMA,"[13, 10]",minmax,2,['minmax'],acierto
+completa,consulta,minmax,SIN_PESO,"[13, 0]",minmax,2,['minmax'],acierto
+completa,consulta,minmax,REFUTA,"[13, 0]",minmax,2,['minmax'],acierto
+retirada,consulta,minmax,CONFIRMA,[13],,1,[],abstencion_correcta
+retirada,consulta,minmax,SIN_PESO,[13],,1,[],abstencion_correcta
+retirada,consulta,minmax,REFUTA,[13],,1,[],abstencion_correcta
+cambio,consulta,minmax*,CONFIRMA,"[13, 10]",minmax,2,[],falso_positivo
+cambio,consulta,minmax*,SIN_PESO,"[13, 0]",,2,[],abstencion_correcta
+cambio,consulta,minmax*,REFUTA,"[13, 0]",,2,[],abstencion_correcta
+completa,consulta,nth_or_last,CONFIRMA,"[13, 10]",nth_or_last,2,['nth_or_last'],acierto
+completa,consulta,nth_or_last,SIN_PESO,"[13, 0]",nth_or_last,2,['nth_or_last'],acierto
+completa,consulta,nth_or_last,REFUTA,"[13, 0]",nth_or_last,2,['nth_or_last'],acierto
+retirada,consulta,nth_or_last,CONFIRMA,[13],,1,[],abstencion_correcta
+retirada,consulta,nth_or_last,SIN_PESO,[13],,1,[],abstencion_correcta
+retirada,consulta,nth_or_last,REFUTA,[13],,1,[],abstencion_correcta
+cambio,consulta,nth_or_last*,CONFIRMA,[13],,1,[],abstencion_correcta
+cambio,consulta,nth_or_last*,SIN_PESO,[13],,1,[],abstencion_correcta
+cambio,consulta,nth_or_last*,REFUTA,[13],,1,[],abstencion_correcta
+completa,consulta,one,CONFIRMA,"[13, 0, 2]",one,3,['one'],acierto
+completa,consulta,one,SIN_PESO,"[13, 0, 2]",one,3,['one'],acierto
+completa,consulta,one,REFUTA,"[13, 0, 2]",one,3,['one'],acierto
+retirada,consulta,one,CONFIRMA,"[13, 0]",,2,[],abstencion_correcta
+retirada,consulta,one,SIN_PESO,"[13, 0]",,2,[],abstencion_correcta
+retirada,consulta,one,REFUTA,"[13, 0]",,2,[],abstencion_correcta
+completa,consulta,only,CONFIRMA,"[13, 0, 2]",only,3,['only'],acierto
+completa,consulta,only,SIN_PESO,"[13, 0, 2]",only,3,['only'],acierto
+completa,consulta,only,REFUTA,"[13, 0, 2]",only,3,['only'],acierto
+retirada,consulta,only,CONFIRMA,"[13, 2]",one,2,[],falso_positivo
+retirada,consulta,only,SIN_PESO,"[13, 2]",one,2,[],falso_positivo
+retirada,consulta,only,REFUTA,"[13, 2]",one,2,[],falso_positivo
+previo,consulta,first!,CONFIRMA,"[13, 10]",first,2,[],falso_positivo
+previo,consulta,first!,SIN_PESO,"[13, 0]",first,2,[],falso_positivo
+previo,consulta,first!,REFUTA,"[13, 0]",first,2,[],falso_positivo
+previo,consulta,last!,CONFIRMA,"[13, 10]",last,2,[],falso_positivo
+previo,consulta,last!,SIN_PESO,"[13, 0]",last,2,[],falso_positivo
+previo,consulta,last!,REFUTA,"[13, 0]",last,2,[],falso_positivo
+previo,consulta,nth_or_last!,CONFIRMA,"[13, 10]",nth_or_last,2,[],falso_positivo
+previo,consulta,nth_or_last!,SIN_PESO,"[13, 0]",nth_or_last,2,[],falso_positivo
+previo,consulta,nth_or_last!,REFUTA,"[13, 0]",nth_or_last,2,[],falso_positivo
+previo,consulta,one!,CONFIRMA,"[13, 0, 2]",one,3,['one'],acierto
+previo,consulta,one!,SIN_PESO,"[13, 0, 2]",one,3,['one'],acierto
+previo,consulta,one!,REFUTA,"[13, 0, 2]",one,3,['one'],acierto
+previo,consulta,only!,CONFIRMA,"[13, 0, 2]",only,3,['only'],acierto
+previo,consulta,only!,SIN_PESO,"[13, 0, 2]",only,3,['only'],acierto
+previo,consulta,only!,REFUTA,"[13, 0, 2]",only,3,['only'],acierto
+previo,consulta,ilen!,CONFIRMA,"[13, 10]",ilen,2,['ilen'],acierto
+previo,consulta,ilen!,SIN_PESO,"[13, 10]",ilen,2,['ilen'],acierto
+previo,consulta,ilen!,REFUTA,"[13, 10]",ilen,2,['ilen'],acierto
+previo,consulta,all_unique!,CONFIRMA,"[13, 3, 10]",all_unique,3,['all_unique'],acierto
+previo,consulta,all_unique!,SIN_PESO,"[13, 3, 10]",all_unique,3,['all_unique'],acierto
+previo,consulta,all_unique!,REFUTA,"[13, 3, 10]",all_unique,3,['all_unique'],acierto
+previo,consulta,is_sorted!,CONFIRMA,"[13, 3, 11]",,3,[],abstencion_correcta
+previo,consulta,is_sorted!,SIN_PESO,"[13, 3, 11]",,3,[],abstencion_correcta
+previo,consulta,is_sorted!,REFUTA,"[13, 3, 11]",,3,[],abstencion_correcta
+previo,consulta,exactly_n!,CONFIRMA,"[13, 11]",exactly_n,2,['exactly_n'],acierto
+previo,consulta,exactly_n!,SIN_PESO,"[13, 11]",exactly_n,2,['exactly_n'],acierto
+previo,consulta,exactly_n!,REFUTA,"[13, 11]",exactly_n,2,['exactly_n'],acierto
+previo,consulta,minmax!,CONFIRMA,"[13, 10]",minmax,2,['minmax'],acierto
+previo,consulta,minmax!,SIN_PESO,"[13, 0]",minmax,2,['minmax'],acierto
+previo,consulta,minmax!,REFUTA,"[13, 0]",minmax,2,['minmax'],acierto
+completa,grupos,chunked,CONFIRMA,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+completa,grupos,chunked,SIN_PESO,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+completa,grupos,chunked,REFUTA,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+retirada,grupos,chunked,CONFIRMA,"[8, 0, 1]",,3,"['chunked_even', 'sliced']",falso_negativo
+retirada,grupos,chunked,SIN_PESO,"[8, 0, 1]",,3,"['chunked_even', 'sliced']",falso_negativo
+retirada,grupos,chunked,REFUTA,"[8, 0, 1]",,3,"['chunked_even', 'sliced']",falso_negativo
+cambio,grupos,chunked*,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+cambio,grupos,chunked*,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+cambio,grupos,chunked*,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+completa,grupos,chunked_even,CONFIRMA,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+completa,grupos,chunked_even,SIN_PESO,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+completa,grupos,chunked_even,REFUTA,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+retirada,grupos,chunked_even,CONFIRMA,"[8, 0, 1]",,3,"['chunked', 'sliced']",falso_negativo
+retirada,grupos,chunked_even,SIN_PESO,"[8, 0, 1]",,3,"['chunked', 'sliced']",falso_negativo
+retirada,grupos,chunked_even,REFUTA,"[8, 0, 1]",,3,"['chunked', 'sliced']",falso_negativo
+cambio,grupos,chunked_even*,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+cambio,grupos,chunked_even*,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+cambio,grupos,chunked_even*,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+completa,grupos,distribute,CONFIRMA,"[8, 12]",distribute,2,['distribute'],acierto
+completa,grupos,distribute,SIN_PESO,"[8, 12]",distribute,2,['distribute'],acierto
+completa,grupos,distribute,REFUTA,"[8, 12]",distribute,2,['distribute'],acierto
+retirada,grupos,distribute,CONFIRMA,[8],,1,[],abstencion_correcta
+retirada,grupos,distribute,SIN_PESO,[8],,1,[],abstencion_correcta
+retirada,grupos,distribute,REFUTA,[8],,1,[],abstencion_correcta
+cambio,grupos,distribute*,CONFIRMA,[8],,1,[],abstencion_correcta
+cambio,grupos,distribute*,SIN_PESO,[8],,1,[],abstencion_correcta
+cambio,grupos,distribute*,REFUTA,[8],,1,[],abstencion_correcta
+completa,grupos,divide,CONFIRMA,"[8, 12]",divide,2,['divide'],acierto
+completa,grupos,divide,SIN_PESO,"[8, 12]",divide,2,['divide'],acierto
+completa,grupos,divide,REFUTA,"[8, 12]",divide,2,['divide'],acierto
+retirada,grupos,divide,CONFIRMA,[8],,1,[],abstencion_correcta
+retirada,grupos,divide,SIN_PESO,[8],,1,[],abstencion_correcta
+retirada,grupos,divide,REFUTA,[8],,1,[],abstencion_correcta
+cambio,grupos,divide*,CONFIRMA,[8],,1,[],abstencion_correcta
+cambio,grupos,divide*,SIN_PESO,[8],,1,[],abstencion_correcta
+cambio,grupos,divide*,REFUTA,[8],,1,[],abstencion_correcta
+completa,grupos,ichunked,CONFIRMA,"[8, 12]",ichunked,2,['ichunked'],acierto
+completa,grupos,ichunked,SIN_PESO,"[8, 12]",ichunked,2,['ichunked'],acierto
+completa,grupos,ichunked,REFUTA,"[8, 12]",ichunked,2,['ichunked'],acierto
+retirada,grupos,ichunked,CONFIRMA,[8],,1,[],abstencion_correcta
+retirada,grupos,ichunked,SIN_PESO,[8],,1,[],abstencion_correcta
+retirada,grupos,ichunked,REFUTA,[8],,1,[],abstencion_correcta
+cambio,grupos,ichunked*,CONFIRMA,[8],,1,[],abstencion_correcta
+cambio,grupos,ichunked*,SIN_PESO,[8],,1,[],abstencion_correcta
+cambio,grupos,ichunked*,REFUTA,[8],,1,[],abstencion_correcta
+completa,grupos,sliced,CONFIRMA,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+completa,grupos,sliced,SIN_PESO,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+completa,grupos,sliced,REFUTA,"[8, 0, 1]",,3,"['chunked', 'chunked_even', 'sliced']",falso_negativo
+retirada,grupos,sliced,CONFIRMA,"[8, 0, 1]",,3,"['chunked', 'chunked_even']",falso_negativo
+retirada,grupos,sliced,SIN_PESO,"[8, 0, 1]",,3,"['chunked', 'chunked_even']",falso_negativo
+retirada,grupos,sliced,REFUTA,"[8, 0, 1]",,3,"['chunked', 'chunked_even']",falso_negativo
+cambio,grupos,sliced*,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+cambio,grupos,sliced*,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+cambio,grupos,sliced*,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+completa,grupos,split_after,CONFIRMA,"[8, 12]",split_after,2,['split_after'],acierto
+completa,grupos,split_after,SIN_PESO,"[8, 12]",split_after,2,['split_after'],acierto
+completa,grupos,split_after,REFUTA,"[8, 14]",split_after,2,['split_after'],acierto
+retirada,grupos,split_after,CONFIRMA,"[7, 0, 1]",,3,[],abstencion_correcta
+retirada,grupos,split_after,SIN_PESO,"[7, 0, 1]",,3,[],abstencion_correcta
+retirada,grupos,split_after,REFUTA,"[7, 0, 1]",,3,[],abstencion_correcta
+cambio,grupos,split_after*,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+cambio,grupos,split_after*,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+cambio,grupos,split_after*,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+completa,grupos,split_at,CONFIRMA,"[8, 12]",split_at,2,['split_at'],acierto
+completa,grupos,split_at,SIN_PESO,"[8, 14]",split_at,2,['split_at'],acierto
+completa,grupos,split_at,REFUTA,"[8, 14]",split_at,2,['split_at'],acierto
+retirada,grupos,split_at,CONFIRMA,[8],,1,[],abstencion_correcta
+retirada,grupos,split_at,SIN_PESO,[8],,1,[],abstencion_correcta
+retirada,grupos,split_at,REFUTA,[8],,1,[],abstencion_correcta
+cambio,grupos,split_at*,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+cambio,grupos,split_at*,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+cambio,grupos,split_at*,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+completa,grupos,split_before,CONFIRMA,"[8, 12]",split_before,2,['split_before'],acierto
+completa,grupos,split_before,SIN_PESO,"[8, 14]",split_before,2,['split_before'],acierto
+completa,grupos,split_before,REFUTA,"[8, 14]",split_before,2,['split_before'],acierto
+retirada,grupos,split_before,CONFIRMA,[8],,1,[],abstencion_correcta
+retirada,grupos,split_before,SIN_PESO,[8],,1,[],abstencion_correcta
+retirada,grupos,split_before,REFUTA,[8],,1,[],abstencion_correcta
+cambio,grupos,split_before*,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+cambio,grupos,split_before*,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+cambio,grupos,split_before*,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+completa,grupos,windowed,CONFIRMA,"[8, 12]",windowed,2,['windowed'],acierto
+completa,grupos,windowed,SIN_PESO,"[8, 12]",windowed,2,['windowed'],acierto
+completa,grupos,windowed,REFUTA,"[8, 12]",windowed,2,['windowed'],acierto
+retirada,grupos,windowed,CONFIRMA,[8],,1,[],abstencion_correcta
+retirada,grupos,windowed,SIN_PESO,[8],,1,[],abstencion_correcta
+retirada,grupos,windowed,REFUTA,[8],,1,[],abstencion_correcta
+cambio,grupos,windowed*,CONFIRMA,[8],,1,[],abstencion_correcta
+cambio,grupos,windowed*,SIN_PESO,[8],,1,[],abstencion_correcta
+cambio,grupos,windowed*,REFUTA,[8],,1,[],abstencion_correcta
+previo,grupos,chunked!,CONFIRMA,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,chunked!,SIN_PESO,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,chunked!,REFUTA,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,sliced!,CONFIRMA,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,sliced!,SIN_PESO,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,sliced!,REFUTA,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,windowed!,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,windowed!,SIN_PESO,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,windowed!,REFUTA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,ichunked!,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,ichunked!,SIN_PESO,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,ichunked!,REFUTA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,distribute!,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,distribute!,SIN_PESO,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,distribute!,REFUTA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,divide!,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,divide!,SIN_PESO,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,divide!,REFUTA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,chunked_even!,CONFIRMA,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,chunked_even!,SIN_PESO,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,chunked_even!,REFUTA,"[8, 0, 1]",,3,[],abstencion_correcta
+previo,grupos,split_at!,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,split_at!,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+previo,grupos,split_at!,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+previo,grupos,split_before!,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,split_before!,SIN_PESO,"[8, 14]",,2,[],abstencion_correcta
+previo,grupos,split_before!,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+previo,grupos,split_after!,CONFIRMA,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,split_after!,SIN_PESO,"[8, 12]",,2,[],abstencion_correcta
+previo,grupos,split_after!,REFUTA,"[8, 14]",,2,[],abstencion_correcta
+completa,texto,a10n,CONFIRMA,"[4, 9]",a10n,2,['a10n'],acierto
+completa,texto,a10n,SIN_PESO,"[4, 9]",a10n,2,['a10n'],acierto
+completa,texto,a10n,REFUTA,"[4, 9]",a10n,2,['a10n'],acierto
+retirada,texto,a10n,CONFIRMA,[4],,1,[],abstencion_correcta
+retirada,texto,a10n,SIN_PESO,[4],,1,[],abstencion_correcta
+retirada,texto,a10n,REFUTA,[4],,1,[],abstencion_correcta
+completa,texto,asciify,CONFIRMA,"[4, 9]",asciify,2,['asciify'],acierto
+completa,texto,asciify,SIN_PESO,"[4, 15]",asciify,2,['asciify'],acierto
+completa,texto,asciify,REFUTA,"[4, 15]",asciify,2,['asciify'],acierto
+retirada,texto,asciify,CONFIRMA,[4],,1,[],abstencion_correcta
+retirada,texto,asciify,SIN_PESO,[4],,1,[],abstencion_correcta
+retirada,texto,asciify,REFUTA,[4],,1,[],abstencion_correcta
+cambio,texto,asciify*,CONFIRMA,"[4, 9]",asciify,2,[],falso_positivo
+cambio,texto,asciify*,SIN_PESO,"[4, 15]",,2,[],abstencion_correcta
+cambio,texto,asciify*,REFUTA,"[4, 15]",,2,[],abstencion_correcta
+completa,texto,camel2under,CONFIRMA,"[4, 9]",camel2under,2,['camel2under'],acierto
+completa,texto,camel2under,SIN_PESO,"[4, 9]",camel2under,2,['camel2under'],acierto
+completa,texto,camel2under,REFUTA,"[4, 9]",camel2under,2,['camel2under'],acierto
+retirada,texto,camel2under,CONFIRMA,"[10, 2, 4]",,3,[],abstencion_correcta
+retirada,texto,camel2under,SIN_PESO,"[10, 2, 4]",,3,[],abstencion_correcta
+retirada,texto,camel2under,REFUTA,"[10, 2, 4]",,3,[],abstencion_correcta
+completa,texto,html2text,CONFIRMA,"[4, 10, 9]",,3,[],abstencion_correcta
+completa,texto,html2text,SIN_PESO,"[4, 10, 9]",,3,[],abstencion_correcta
+completa,texto,html2text,REFUTA,"[4, 10, 9]",,3,[],abstencion_correcta
+retirada,texto,html2text,CONFIRMA,"[4, 10]",,2,[],abstencion_correcta
+retirada,texto,html2text,SIN_PESO,"[4, 10]",,2,[],abstencion_correcta
+retirada,texto,html2text,REFUTA,"[4, 10]",,2,[],abstencion_correcta
+completa,texto,is_ascii,CONFIRMA,"[4, 8]",is_ascii,2,['is_ascii'],acierto
+completa,texto,is_ascii,SIN_PESO,"[4, 8]",is_ascii,2,['is_ascii'],acierto
+completa,texto,is_ascii,REFUTA,"[4, 8]",is_ascii,2,['is_ascii'],acierto
+retirada,texto,is_ascii,CONFIRMA,[4],,1,[],abstencion_correcta
+retirada,texto,is_ascii,SIN_PESO,[4],,1,[],abstencion_correcta
+retirada,texto,is_ascii,REFUTA,[4],,1,[],abstencion_correcta
+completa,texto,pluralize,CONFIRMA,"[4, 9]",pluralize,2,[],falso_positivo
+completa,texto,pluralize,SIN_PESO,"[4, 9]",pluralize,2,[],falso_positivo
+completa,texto,pluralize,REFUTA,"[4, 9]",pluralize,2,[],falso_positivo
+retirada,texto,pluralize,CONFIRMA,[4],,1,[],abstencion_correcta
+retirada,texto,pluralize,SIN_PESO,[4],,1,[],abstencion_correcta
+retirada,texto,pluralize,REFUTA,[4],,1,[],abstencion_correcta
+completa,texto,singularize,CONFIRMA,"[4, 9]",singularize,2,['singularize'],acierto
+completa,texto,singularize,SIN_PESO,"[4, 9]",singularize,2,['singularize'],acierto
+completa,texto,singularize,REFUTA,"[4, 9]",singularize,2,['singularize'],acierto
+retirada,texto,singularize,CONFIRMA,"[9, 10]",,2,[],abstencion_correcta
+retirada,texto,singularize,SIN_PESO,"[9, 10]",,2,[],abstencion_correcta
+retirada,texto,singularize,REFUTA,"[9, 10]",,2,[],abstencion_correcta
+completa,texto,slugify,CONFIRMA,"[4, 9]",slugify,2,['slugify'],acierto
+completa,texto,slugify,SIN_PESO,"[4, 9]",slugify,2,['slugify'],acierto
+completa,texto,slugify,REFUTA,"[4, 9]",slugify,2,['slugify'],acierto
+retirada,texto,slugify,CONFIRMA,[4],,1,[],abstencion_correcta
+retirada,texto,slugify,SIN_PESO,[4],,1,[],abstencion_correcta
+retirada,texto,slugify,REFUTA,[4],,1,[],abstencion_correcta
+cambio,texto,slugify*,CONFIRMA,"[4, 9]",,2,[],abstencion_correcta
+cambio,texto,slugify*,SIN_PESO,"[4, 9]",,2,[],abstencion_correcta
+cambio,texto,slugify*,REFUTA,"[4, 9]",,2,[],abstencion_correcta
+completa,texto,under2camel,CONFIRMA,"[4, 9]",under2camel,2,['under2camel'],acierto
+completa,texto,under2camel,SIN_PESO,"[4, 9]",under2camel,2,['under2camel'],acierto
+completa,texto,under2camel,REFUTA,"[4, 9]",under2camel,2,['under2camel'],acierto
+retirada,texto,under2camel,CONFIRMA,[4],,1,[],abstencion_correcta
+retirada,texto,under2camel,SIN_PESO,[4],,1,[],abstencion_correcta
+retirada,texto,under2camel,REFUTA,[4],,1,[],abstencion_correcta
+completa,texto,unwrap_text,CONFIRMA,"[4, 10, 9]",unwrap_text,3,['unwrap_text'],acierto
+completa,texto,unwrap_text,SIN_PESO,"[4, 10, 9]",unwrap_text,3,['unwrap_text'],acierto
+completa,texto,unwrap_text,REFUTA,"[4, 10, 9]",unwrap_text,3,['unwrap_text'],acierto
+retirada,texto,unwrap_text,CONFIRMA,"[4, 9]",,2,[],abstencion_correcta
+retirada,texto,unwrap_text,SIN_PESO,"[4, 9]",,2,[],abstencion_correcta
+retirada,texto,unwrap_text,REFUTA,"[4, 9]",,2,[],abstencion_correcta
+cambio,texto,unwrap_text*,CONFIRMA,"[4, 10, 9]",unwrap_text,3,[],falso_positivo
+cambio,texto,unwrap_text*,SIN_PESO,"[4, 10, 9]",unwrap_text,3,[],falso_positivo
+cambio,texto,unwrap_text*,REFUTA,"[4, 10, 9]",unwrap_text,3,[],falso_positivo
+previo,texto,camel2under!,CONFIRMA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,camel2under!,SIN_PESO,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,camel2under!,REFUTA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,under2camel!,CONFIRMA,"[4, 9]",under2camel,2,[],falso_positivo
+previo,texto,under2camel!,SIN_PESO,"[4, 9]",under2camel,2,[],falso_positivo
+previo,texto,under2camel!,REFUTA,"[4, 9]",under2camel,2,[],falso_positivo
+previo,texto,slugify!,CONFIRMA,"[4, 9]",slugify,2,[],falso_positivo
+previo,texto,slugify!,SIN_PESO,"[4, 9]",slugify,2,[],falso_positivo
+previo,texto,slugify!,REFUTA,"[4, 9]",slugify,2,[],falso_positivo
+previo,texto,singularize!,CONFIRMA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,singularize!,SIN_PESO,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,singularize!,REFUTA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,pluralize!,CONFIRMA,"[4, 9]",pluralize,2,[],falso_positivo
+previo,texto,pluralize!,SIN_PESO,"[4, 9]",pluralize,2,[],falso_positivo
+previo,texto,pluralize!,REFUTA,"[4, 9]",pluralize,2,[],falso_positivo
+previo,texto,a10n!,CONFIRMA,[4],,1,[],abstencion_correcta
+previo,texto,a10n!,SIN_PESO,[4],,1,[],abstencion_correcta
+previo,texto,a10n!,REFUTA,[4],,1,[],abstencion_correcta
+previo,texto,html2text!,CONFIRMA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,html2text!,SIN_PESO,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,html2text!,REFUTA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,unwrap_text!,CONFIRMA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,unwrap_text!,SIN_PESO,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,unwrap_text!,REFUTA,"[4, 9]",,2,[],abstencion_correcta
+previo,texto,asciify!,CONFIRMA,[4],,1,[],abstencion_correcta
+previo,texto,asciify!,SIN_PESO,[4],,1,[],abstencion_correcta
+previo,texto,asciify!,REFUTA,[4],,1,[],abstencion_correcta
+previo,texto,is_ascii!,CONFIRMA,"[4, 8]",is_ascii,2,[],falso_positivo
+previo,texto,is_ascii!,SIN_PESO,"[4, 8]",is_ascii,2,[],falso_positivo
+previo,texto,is_ascii!,REFUTA,"[4, 8]",is_ascii,2,[],falso_positivo

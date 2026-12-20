@@ -1,0 +1,34 @@
+id,motivo
+more_itertools.recipes.tabulate,entrada no unidimensional o no identificada
+more_itertools.recipes.pad_none,"sin salida materializable para enteros planos: {'lista': {'error': 'OverflowError'}, 'flujo': {'error': 'OverflowError'}}"
+more_itertools.recipes.flatten,entrada no unidimensional o no identificada
+more_itertools.recipes.repeatfunc,entrada no unidimensional o no identificada
+more_itertools.recipes.roundrobin,entrada no unidimensional o no identificada
+more_itertools.recipes.iter_except,entrada no unidimensional o no identificada
+more_itertools.recipes.transpose,"sin salida materializable para enteros planos: {'lista': {'error': 'TypeError'}, 'flujo': {'error': 'TypeError'}}"
+more_itertools.recipes.reshape,entrada no unidimensional o no identificada
+more_itertools.recipes.matmul,entrada no unidimensional o no identificada
+more_itertools.recipes.factor,entrada no unidimensional o no identificada
+more_itertools.recipes.totient,entrada no unidimensional o no identificada
+boltons.iterutils.chunk_ranges,entrada no unidimensional o no identificada
+boltons.iterutils.xfrange,entrada no unidimensional o no identificada
+boltons.iterutils.frange,entrada no unidimensional o no identificada
+boltons.iterutils.backoff,entrada no unidimensional o no identificada
+boltons.iterutils.research,entrada no unidimensional o no identificada
+boltons.mathutils.clamp,entrada no unidimensional o no identificada
+boltons.mathutils.ceil,entrada no unidimensional o no identificada
+boltons.mathutils.floor,entrada no unidimensional o no identificada
+boltons.timeutils.isoparse,entrada no unidimensional o no identificada
+boltons.timeutils.daterange,entrada no unidimensional o no identificada
+toolz.itertoolz.merge_sorted,entrada no unidimensional o no identificada
+toolz.itertoolz.interleave,entrada no unidimensional o no identificada
+toolz.itertoolz.isiterable,entrada no unidimensional o no identificada
+toolz.itertoolz.concat,entrada no unidimensional o no identificada
+toolz.itertoolz.concatv,entrada no unidimensional o no identificada
+toolz.itertoolz.mapcat,entrada no unidimensional o no identificada
+toolz.itertoolz.iterate,entrada no unidimensional o no identificada
+toolz.itertoolz.pluck,entrada no unidimensional o no identificada
+toolz.itertoolz.getter,entrada no unidimensional o no identificada
+toolz.itertoolz.join,entrada no unidimensional o no identificada
+toolz.itertoolz.diff,entrada no unidimensional o no identificada
+toolz.itertoolz.random_sample,parámetro sin adaptador: prob

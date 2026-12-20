@@ -1,0 +1,9 @@
+tarea,BLIND,DIFF,DIFF0,DOC,DOC0,FRESH
+strip_ansi,1,1,1,1,1,1
+ordinal,-1,-1,-1,-1,-1,-1
+is_uuid,1,1,1,1,1,1
+intcomma,-1,-1,-1,-1,-1,-1
+parse_int_list,-1,-1,-1,-1,-1,-1
+apnumber,-1,-1,-1,-1,-1,-1
+format_int_list,1,1,1,1,1,1
+fractional,-1,-1,-1,-1,-1,-1
