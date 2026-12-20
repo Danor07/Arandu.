@@ -1,0 +1,17 @@
+# Fase XI · Incidencia y selección
+
+## Preguntas y límites fijados antes de ejecutar
+
+1. ¿Puede una matriz de comportamiento recuperar propiedades enmascaradas mejor que la frecuencia y el texto? No se almacenan cuerpos en la matriz. Se distinguen evidencia a favor (1), contraejemplo (−1), no aplicable (0) y desconocido (?). El signo se refiere al predicado concreto, nunca al valor general del programa. Una observación finita no prueba una ley universal.
+2. ¿Predicen los antecedentes de compatibilidad qué capacidades conviene volver a verificar? Análisis retrospectivo separado. Se distingue una función oficial de una propuesta de Qwen. No se traslada el comportamiento de la primera a la segunda por identidad de nombre.
+3. ¿Qué coste y qué resultado tuvieron las políticas ya ensayadas? Conservar fase, tarea, política, presupuesto de origen cuando exista y coste de utilización. No sumar simulaciones que comparten llamadas ni contar dos políticas sobre un candidato como dos observaciones independientes.
+
+## Protocolo de comportamiento
+
+Las filas de desarrollo corresponden a funciones históricas de VIII y X, en sus versiones públicas de destino. Se seleccionan automáticamente interfaces de iterables de una dimensión que admitan la batería común. Nombres de argumento, adaptadores, límites y semillas están en sondas.py. Los casos sin adaptador se registran. Los predicados se prueban con dos lotes de enteros con duplicados y extremos. Solo se usan como características las observaciones reproducidas en ambos lotes. El texto es el nombre y la primera frase documental. La biblioteca toolz 1.0.0, no usada en los experimentos anteriores, se reserva como conjunto externo. Se inspeccionaron las firmas para construir el adaptador. En transferencia se excluye del entrenamiento cualquier nombre presente en toolz. No se ajusta el método con esa evaluación.
+
+Ocultar una familia entera por función (forma, consumo, fronteras o transformación). En desarrollo se deja fuera la función entera del entrenamiento. Comparar frecuencia marginal suavizada, tres vecinos de texto por coseno, tres vecinos de incidencia por concordancia con mínimo de tres celdas comparables y combinación a partes iguales. Empates de distancia comparten peso en la frontera. Aleatorio uniforme es referencia analítica. Máscaras aparte, sin mezclar con resultados del corrector. Medida principal, media del error cuadrático de probabilidades por función, menor es mejor. Medida secundaria, exactitud balanceada sobre celdas. La matriz debe superar frecuencia y texto en el lote externo para justificar ampliar la predicción. Registrar diferencias por familia y remuestreo pareado por función, 2000 repeticiones. No usar un cero en lugar de una celda desconocida.
+
+## Exploración sin supervisión y decisión
+
+Extraer conjuntos cerrados de predicados positivos comunes con soporte mínimo tres en desarrollo. Describir soporte externo sin cambiar el umbral. Como prueba de enrutamiento separada, usar los cuerpos históricos de VIII para estimar tasas de fallo de X por firma y ejemplos de destino, con suavizado de Laplace. Contrastar con tasa global, firma sola y ejemplos solos. Las etiquetas de X se conocían antes de este análisis retrospectivo. Comparar la priorización de cuatro revisiones sin simular éxitos de investigación. Nunca usar la suite de la propia fila para decidir. Las reglas y entradas se congelan antes de medir. No se ejecutan modelos.

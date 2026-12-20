@@ -1,0 +1,10 @@
+tarea,HYBRID,PARTIAL,PARTIAL-AUTO,STATELESS
+01-practica-desc,-1,-1,-1,-1
+02-practica-margen,1,1,1,1
+03-desempate,-1,-1,-1,-1
+04-natural,1,1,1,1
+05-dos-huecos,1,-1,1,1
+06-hueco-final,-1,-1,-1,-1
+07-incompatible,1,1,1,1
+08-grafo-incorrecto,-1,-1,-1,-1
+09-legado,1,1,1,1

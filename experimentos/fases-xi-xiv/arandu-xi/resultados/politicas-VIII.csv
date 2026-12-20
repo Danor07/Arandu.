@@ -1,0 +1,11 @@
+tarea,BLIND,CHECKED,FRESH,STRICT
+tail,1,1,1,1
+nth,1,1,1,1
+all_equal,-1,-1,-1,-1
+first_true,1,1,1,1
+sliding_window,-1,-1,-1,-1
+take,1,1,1,1
+dotproduct,-1,1,1,1
+reshape,-1,-1,-1,-1
+polynomial_eval,-1,-1,-1,-1
+totient,1,1,1,1

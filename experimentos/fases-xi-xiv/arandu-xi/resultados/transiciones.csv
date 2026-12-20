@@ -1,0 +1,13 @@
+id,propiedad,antes,despues
+more_itertools.recipes.take,invariante_inversion,-1,?
+more_itertools.recipes.tail,invariante_inversion,-1,?
+more_itertools.recipes.unique_justseen,conserva_longitud,?,-1
+more_itertools.recipes.unique,conserva_orden,-1,?
+more_itertools.recipes.first_true,invariante_inversion,-1,1
+more_itertools.recipes.nth_combination,invariante_inversion,-1,?
+toolz.itertoolz.take,invariante_inversion,-1,?
+toolz.itertoolz.tail,invariante_inversion,-1,?
+toolz.itertoolz.first,invariante_inversion,-1,1
+toolz.itertoolz.second,invariante_inversion,-1,?
+toolz.itertoolz.last,invariante_inversion,-1,1
+toolz.itertoolz.get,invariante_inversion,-1,?

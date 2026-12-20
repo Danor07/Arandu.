@@ -1,0 +1,1104 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Arandu · Fase XI</title>
+<style>
+body{background:#f6f6f0;color:#152a36;font:16px/1.45 system-ui;margin:auto;max-width:1050px;padding:24px}h1{font: bold 36px Georgia;margin:10px 0}h2{font: bold 25px Georgia}header,small{color:#42637a}header{font-weight:bold;letter-spacing:2px}a{color:#076558}p{max-width:780px}
+table{width:100%;background:white;border-spacing:2px;font-size:14px}th{font-weight:500}td{text-align:center;font-weight:bold;min-width:25px}thead{position:sticky;top:0;background:#173644;color:white}thead th{padding:5px}thead span{writing-mode:vertical-rl;transform:rotate(180deg);text-align:left}tbody th{text-align:left;padding:3px 6px;white-space:nowrap}small{display:inline-block;min-width:95px}tr:hover{outline:2px solid #135976}tbody+tbody tr:first-child>*{border-top:3px solid #f6f6f0}.p{background:#b1e3ce;color:#00513e}.n{background:#ffcfac;color:#7b3606}.z{background:#edf1f5}.u{background:#f4df8b}.panel{overflow:auto;max-height:72vh;border:1px solid #d9dfdd}details{border-bottom:1px solid #cfdbd7;padding:9px;background:white}summary{cursor:pointer}pre{overflow:auto;font-size:14px}b{padding:2px 6px}summary small{min-width:auto}
+</style><header>ARANDU &nbsp; / &nbsp; XI</header><h1>Qué esconden los perfiles iguales</h1>
+<p>58 funciones · 13 propiedades · 37 perfiles. De 30 pares con igual perfil, 28 produjeron salidas distintas. <a href="#pares">Explorar los pares ↓</a></p>
+<p><b class="p">+</b> observado &nbsp; <b class="n">−</b> contradicho &nbsp; <b class="z">·</b> no aplica &nbsp; <b class="u">?</b> incierto</p><div class="panel"><table><thead><tr><th>Perfil</th>
+<th colspan="3">Forma</th>
+<th colspan="3">Consumo</th>
+<th colspan="3">Fronteras</th>
+<th colspan="4">Transformacion</th>
+</tr><tr><th>Repositorio y función</th><th><span>iterador</span></th><th><span>escalar</span></th><th><span>anidado</span></th><th><span>admite iterador</span></th><th><span>diferido</span></th><th><span>parcial</span></th><th><span>admite vacio</span></th><th><span>admite uno</span></th><th><span>admite texto</span></th><th><span>conserva longitud</span></th><th><span>invariante inversion</span></th><th><span>conserva orden</span></th><th><span>idempotente</span></th></tr></thead>
+<tbody>
+<tr><th>01 &nbsp; <small>more_itertools</small> grouper</th>
+<td class="p" title="grouper · iterador">+</td>
+<td class="n" title="grouper · escalar">−</td>
+<td class="p" title="grouper · anidado">+</td>
+<td class="p" title="grouper · admite_iterador">+</td>
+<td class="p" title="grouper · diferido">+</td>
+<td class="p" title="grouper · parcial">+</td>
+<td class="p" title="grouper · admite_vacio">+</td>
+<td class="p" title="grouper · admite_uno">+</td>
+<td class="p" title="grouper · admite_texto">+</td>
+<td class="n" title="grouper · conserva_longitud">−</td>
+<td class="n" title="grouper · invariante_inversion">−</td>
+<td class="z" title="grouper · conserva_orden">·</td>
+<td class="z" title="grouper · idempotente">·</td>
+</tr>
+<tr><th>01 &nbsp; <small>more_itertools</small> sliding_window</th>
+<td class="p" title="sliding_window · iterador">+</td>
+<td class="n" title="sliding_window · escalar">−</td>
+<td class="p" title="sliding_window · anidado">+</td>
+<td class="p" title="sliding_window · admite_iterador">+</td>
+<td class="p" title="sliding_window · diferido">+</td>
+<td class="p" title="sliding_window · parcial">+</td>
+<td class="p" title="sliding_window · admite_vacio">+</td>
+<td class="p" title="sliding_window · admite_uno">+</td>
+<td class="p" title="sliding_window · admite_texto">+</td>
+<td class="n" title="sliding_window · conserva_longitud">−</td>
+<td class="n" title="sliding_window · invariante_inversion">−</td>
+<td class="z" title="sliding_window · conserva_orden">·</td>
+<td class="z" title="sliding_window · idempotente">·</td>
+</tr>
+<tr><th>01 &nbsp; <small>toolz</small> partition</th>
+<td class="p" title="partition · iterador">+</td>
+<td class="n" title="partition · escalar">−</td>
+<td class="p" title="partition · anidado">+</td>
+<td class="p" title="partition · admite_iterador">+</td>
+<td class="p" title="partition · diferido">+</td>
+<td class="p" title="partition · parcial">+</td>
+<td class="p" title="partition · admite_vacio">+</td>
+<td class="p" title="partition · admite_uno">+</td>
+<td class="p" title="partition · admite_texto">+</td>
+<td class="n" title="partition · conserva_longitud">−</td>
+<td class="n" title="partition · invariante_inversion">−</td>
+<td class="z" title="partition · conserva_orden">·</td>
+<td class="z" title="partition · idempotente">·</td>
+</tr>
+<tr><th>01 &nbsp; <small>toolz</small> partition_all</th>
+<td class="p" title="partition_all · iterador">+</td>
+<td class="n" title="partition_all · escalar">−</td>
+<td class="p" title="partition_all · anidado">+</td>
+<td class="p" title="partition_all · admite_iterador">+</td>
+<td class="p" title="partition_all · diferido">+</td>
+<td class="p" title="partition_all · parcial">+</td>
+<td class="p" title="partition_all · admite_vacio">+</td>
+<td class="p" title="partition_all · admite_uno">+</td>
+<td class="p" title="partition_all · admite_texto">+</td>
+<td class="n" title="partition_all · conserva_longitud">−</td>
+<td class="n" title="partition_all · invariante_inversion">−</td>
+<td class="z" title="partition_all · conserva_orden">·</td>
+<td class="z" title="partition_all · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>02 &nbsp; <small>more_itertools</small> triplewise</th>
+<td class="p" title="triplewise · iterador">+</td>
+<td class="n" title="triplewise · escalar">−</td>
+<td class="p" title="triplewise · anidado">+</td>
+<td class="p" title="triplewise · admite_iterador">+</td>
+<td class="n" title="triplewise · diferido">−</td>
+<td class="p" title="triplewise · parcial">+</td>
+<td class="p" title="triplewise · admite_vacio">+</td>
+<td class="p" title="triplewise · admite_uno">+</td>
+<td class="p" title="triplewise · admite_texto">+</td>
+<td class="n" title="triplewise · conserva_longitud">−</td>
+<td class="n" title="triplewise · invariante_inversion">−</td>
+<td class="z" title="triplewise · conserva_orden">·</td>
+<td class="z" title="triplewise · idempotente">·</td>
+</tr>
+<tr><th>02 &nbsp; <small>toolz</small> sliding_window</th>
+<td class="p" title="sliding_window · iterador">+</td>
+<td class="n" title="sliding_window · escalar">−</td>
+<td class="p" title="sliding_window · anidado">+</td>
+<td class="p" title="sliding_window · admite_iterador">+</td>
+<td class="n" title="sliding_window · diferido">−</td>
+<td class="p" title="sliding_window · parcial">+</td>
+<td class="p" title="sliding_window · admite_vacio">+</td>
+<td class="p" title="sliding_window · admite_uno">+</td>
+<td class="p" title="sliding_window · admite_texto">+</td>
+<td class="n" title="sliding_window · conserva_longitud">−</td>
+<td class="n" title="sliding_window · invariante_inversion">−</td>
+<td class="z" title="sliding_window · conserva_orden">·</td>
+<td class="z" title="sliding_window · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>03 &nbsp; <small>more_itertools</small> powerset</th>
+<td class="p" title="powerset · iterador">+</td>
+<td class="n" title="powerset · escalar">−</td>
+<td class="p" title="powerset · anidado">+</td>
+<td class="p" title="powerset · admite_iterador">+</td>
+<td class="n" title="powerset · diferido">−</td>
+<td class="n" title="powerset · parcial">−</td>
+<td class="p" title="powerset · admite_vacio">+</td>
+<td class="p" title="powerset · admite_uno">+</td>
+<td class="p" title="powerset · admite_texto">+</td>
+<td class="n" title="powerset · conserva_longitud">−</td>
+<td class="n" title="powerset · invariante_inversion">−</td>
+<td class="z" title="powerset · conserva_orden">·</td>
+<td class="z" title="powerset · idempotente">·</td>
+</tr>
+<tr><th>03 &nbsp; <small>more_itertools</small> subslices</th>
+<td class="p" title="subslices · iterador">+</td>
+<td class="n" title="subslices · escalar">−</td>
+<td class="p" title="subslices · anidado">+</td>
+<td class="p" title="subslices · admite_iterador">+</td>
+<td class="n" title="subslices · diferido">−</td>
+<td class="n" title="subslices · parcial">−</td>
+<td class="p" title="subslices · admite_vacio">+</td>
+<td class="p" title="subslices · admite_uno">+</td>
+<td class="p" title="subslices · admite_texto">+</td>
+<td class="n" title="subslices · conserva_longitud">−</td>
+<td class="n" title="subslices · invariante_inversion">−</td>
+<td class="z" title="subslices · conserva_orden">·</td>
+<td class="z" title="subslices · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>04 &nbsp; <small>more_itertools</small> unique_justseen</th>
+<td class="p" title="unique_justseen · iterador">+</td>
+<td class="n" title="unique_justseen · escalar">−</td>
+<td class="n" title="unique_justseen · anidado">−</td>
+<td class="p" title="unique_justseen · admite_iterador">+</td>
+<td class="p" title="unique_justseen · diferido">+</td>
+<td class="p" title="unique_justseen · parcial">+</td>
+<td class="p" title="unique_justseen · admite_vacio">+</td>
+<td class="p" title="unique_justseen · admite_uno">+</td>
+<td class="p" title="unique_justseen · admite_texto">+</td>
+<td class="u" title="unique_justseen · conserva_longitud">?</td>
+<td class="n" title="unique_justseen · invariante_inversion">−</td>
+<td class="p" title="unique_justseen · conserva_orden">+</td>
+<td class="p" title="unique_justseen · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>05 &nbsp; <small>toolz</small> accumulate</th>
+<td class="p" title="accumulate · iterador">+</td>
+<td class="n" title="accumulate · escalar">−</td>
+<td class="n" title="accumulate · anidado">−</td>
+<td class="p" title="accumulate · admite_iterador">+</td>
+<td class="p" title="accumulate · diferido">+</td>
+<td class="p" title="accumulate · parcial">+</td>
+<td class="p" title="accumulate · admite_vacio">+</td>
+<td class="p" title="accumulate · admite_uno">+</td>
+<td class="p" title="accumulate · admite_texto">+</td>
+<td class="p" title="accumulate · conserva_longitud">+</td>
+<td class="n" title="accumulate · invariante_inversion">−</td>
+<td class="n" title="accumulate · conserva_orden">−</td>
+<td class="n" title="accumulate · idempotente">−</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>06 &nbsp; <small>toolz</small> remove</th>
+<td class="p" title="remove · iterador">+</td>
+<td class="n" title="remove · escalar">−</td>
+<td class="n" title="remove · anidado">−</td>
+<td class="p" title="remove · admite_iterador">+</td>
+<td class="p" title="remove · diferido">+</td>
+<td class="p" title="remove · parcial">+</td>
+<td class="p" title="remove · admite_vacio">+</td>
+<td class="p" title="remove · admite_uno">+</td>
+<td class="p" title="remove · admite_texto">+</td>
+<td class="n" title="remove · conserva_longitud">−</td>
+<td class="p" title="remove · invariante_inversion">+</td>
+<td class="p" title="remove · conserva_orden">+</td>
+<td class="p" title="remove · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>07 &nbsp; <small>more_itertools</small> unique_everseen</th>
+<td class="p" title="unique_everseen · iterador">+</td>
+<td class="n" title="unique_everseen · escalar">−</td>
+<td class="n" title="unique_everseen · anidado">−</td>
+<td class="p" title="unique_everseen · admite_iterador">+</td>
+<td class="p" title="unique_everseen · diferido">+</td>
+<td class="p" title="unique_everseen · parcial">+</td>
+<td class="p" title="unique_everseen · admite_vacio">+</td>
+<td class="p" title="unique_everseen · admite_uno">+</td>
+<td class="p" title="unique_everseen · admite_texto">+</td>
+<td class="n" title="unique_everseen · conserva_longitud">−</td>
+<td class="n" title="unique_everseen · invariante_inversion">−</td>
+<td class="p" title="unique_everseen · conserva_orden">+</td>
+<td class="p" title="unique_everseen · idempotente">+</td>
+</tr>
+<tr><th>07 &nbsp; <small>toolz</small> unique</th>
+<td class="p" title="unique · iterador">+</td>
+<td class="n" title="unique · escalar">−</td>
+<td class="n" title="unique · anidado">−</td>
+<td class="p" title="unique · admite_iterador">+</td>
+<td class="p" title="unique · diferido">+</td>
+<td class="p" title="unique · parcial">+</td>
+<td class="p" title="unique · admite_vacio">+</td>
+<td class="p" title="unique · admite_uno">+</td>
+<td class="p" title="unique · admite_texto">+</td>
+<td class="n" title="unique · conserva_longitud">−</td>
+<td class="n" title="unique · invariante_inversion">−</td>
+<td class="p" title="unique · conserva_orden">+</td>
+<td class="p" title="unique · idempotente">+</td>
+</tr>
+<tr><th>07 &nbsp; <small>toolz</small> take</th>
+<td class="p" title="take · iterador">+</td>
+<td class="n" title="take · escalar">−</td>
+<td class="n" title="take · anidado">−</td>
+<td class="p" title="take · admite_iterador">+</td>
+<td class="p" title="take · diferido">+</td>
+<td class="p" title="take · parcial">+</td>
+<td class="p" title="take · admite_vacio">+</td>
+<td class="p" title="take · admite_uno">+</td>
+<td class="p" title="take · admite_texto">+</td>
+<td class="n" title="take · conserva_longitud">−</td>
+<td class="n" title="take · invariante_inversion">−</td>
+<td class="p" title="take · conserva_orden">+</td>
+<td class="p" title="take · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>08 &nbsp; <small>toolz</small> drop</th>
+<td class="p" title="drop · iterador">+</td>
+<td class="n" title="drop · escalar">−</td>
+<td class="n" title="drop · anidado">−</td>
+<td class="p" title="drop · admite_iterador">+</td>
+<td class="p" title="drop · diferido">+</td>
+<td class="p" title="drop · parcial">+</td>
+<td class="p" title="drop · admite_vacio">+</td>
+<td class="p" title="drop · admite_uno">+</td>
+<td class="p" title="drop · admite_texto">+</td>
+<td class="n" title="drop · conserva_longitud">−</td>
+<td class="n" title="drop · invariante_inversion">−</td>
+<td class="p" title="drop · conserva_orden">+</td>
+<td class="n" title="drop · idempotente">−</td>
+</tr>
+<tr><th>08 &nbsp; <small>toolz</small> take_nth</th>
+<td class="p" title="take_nth · iterador">+</td>
+<td class="n" title="take_nth · escalar">−</td>
+<td class="n" title="take_nth · anidado">−</td>
+<td class="p" title="take_nth · admite_iterador">+</td>
+<td class="p" title="take_nth · diferido">+</td>
+<td class="p" title="take_nth · parcial">+</td>
+<td class="p" title="take_nth · admite_vacio">+</td>
+<td class="p" title="take_nth · admite_uno">+</td>
+<td class="p" title="take_nth · admite_texto">+</td>
+<td class="n" title="take_nth · conserva_longitud">−</td>
+<td class="n" title="take_nth · invariante_inversion">−</td>
+<td class="p" title="take_nth · conserva_orden">+</td>
+<td class="n" title="take_nth · idempotente">−</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>09 &nbsp; <small>more_itertools</small> prepend</th>
+<td class="p" title="prepend · iterador">+</td>
+<td class="n" title="prepend · escalar">−</td>
+<td class="n" title="prepend · anidado">−</td>
+<td class="p" title="prepend · admite_iterador">+</td>
+<td class="p" title="prepend · diferido">+</td>
+<td class="p" title="prepend · parcial">+</td>
+<td class="p" title="prepend · admite_vacio">+</td>
+<td class="p" title="prepend · admite_uno">+</td>
+<td class="p" title="prepend · admite_texto">+</td>
+<td class="n" title="prepend · conserva_longitud">−</td>
+<td class="n" title="prepend · invariante_inversion">−</td>
+<td class="n" title="prepend · conserva_orden">−</td>
+<td class="n" title="prepend · idempotente">−</td>
+</tr>
+<tr><th>09 &nbsp; <small>toolz</small> cons</th>
+<td class="p" title="cons · iterador">+</td>
+<td class="n" title="cons · escalar">−</td>
+<td class="n" title="cons · anidado">−</td>
+<td class="p" title="cons · admite_iterador">+</td>
+<td class="p" title="cons · diferido">+</td>
+<td class="p" title="cons · parcial">+</td>
+<td class="p" title="cons · admite_vacio">+</td>
+<td class="p" title="cons · admite_uno">+</td>
+<td class="p" title="cons · admite_texto">+</td>
+<td class="n" title="cons · conserva_longitud">−</td>
+<td class="n" title="cons · invariante_inversion">−</td>
+<td class="n" title="cons · conserva_orden">−</td>
+<td class="n" title="cons · idempotente">−</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>10 &nbsp; <small>more_itertools</small> convolve</th>
+<td class="p" title="convolve · iterador">+</td>
+<td class="n" title="convolve · escalar">−</td>
+<td class="n" title="convolve · anidado">−</td>
+<td class="p" title="convolve · admite_iterador">+</td>
+<td class="p" title="convolve · diferido">+</td>
+<td class="p" title="convolve · parcial">+</td>
+<td class="p" title="convolve · admite_vacio">+</td>
+<td class="p" title="convolve · admite_uno">+</td>
+<td class="n" title="convolve · admite_texto">−</td>
+<td class="n" title="convolve · conserva_longitud">−</td>
+<td class="n" title="convolve · invariante_inversion">−</td>
+<td class="n" title="convolve · conserva_orden">−</td>
+<td class="n" title="convolve · idempotente">−</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>11 &nbsp; <small>toolz</small> interpose</th>
+<td class="p" title="interpose · iterador">+</td>
+<td class="n" title="interpose · escalar">−</td>
+<td class="n" title="interpose · anidado">−</td>
+<td class="p" title="interpose · admite_iterador">+</td>
+<td class="n" title="interpose · diferido">−</td>
+<td class="p" title="interpose · parcial">+</td>
+<td class="n" title="interpose · admite_vacio">−</td>
+<td class="p" title="interpose · admite_uno">+</td>
+<td class="p" title="interpose · admite_texto">+</td>
+<td class="n" title="interpose · conserva_longitud">−</td>
+<td class="n" title="interpose · invariante_inversion">−</td>
+<td class="n" title="interpose · conserva_orden">−</td>
+<td class="n" title="interpose · idempotente">−</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>12 &nbsp; <small>more_itertools</small> unique</th>
+<td class="p" title="unique · iterador">+</td>
+<td class="n" title="unique · escalar">−</td>
+<td class="n" title="unique · anidado">−</td>
+<td class="p" title="unique · admite_iterador">+</td>
+<td class="n" title="unique · diferido">−</td>
+<td class="n" title="unique · parcial">−</td>
+<td class="p" title="unique · admite_vacio">+</td>
+<td class="p" title="unique · admite_uno">+</td>
+<td class="p" title="unique · admite_texto">+</td>
+<td class="n" title="unique · conserva_longitud">−</td>
+<td class="p" title="unique · invariante_inversion">+</td>
+<td class="n" title="unique · conserva_orden">−</td>
+<td class="p" title="unique · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>13 &nbsp; <small>more_itertools</small> tail</th>
+<td class="p" title="tail · iterador">+</td>
+<td class="n" title="tail · escalar">−</td>
+<td class="n" title="tail · anidado">−</td>
+<td class="p" title="tail · admite_iterador">+</td>
+<td class="n" title="tail · diferido">−</td>
+<td class="n" title="tail · parcial">−</td>
+<td class="p" title="tail · admite_vacio">+</td>
+<td class="p" title="tail · admite_uno">+</td>
+<td class="p" title="tail · admite_texto">+</td>
+<td class="n" title="tail · conserva_longitud">−</td>
+<td class="n" title="tail · invariante_inversion">−</td>
+<td class="p" title="tail · conserva_orden">+</td>
+<td class="p" title="tail · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>14 &nbsp; <small>more_itertools</small> ncycles</th>
+<td class="p" title="ncycles · iterador">+</td>
+<td class="n" title="ncycles · escalar">−</td>
+<td class="n" title="ncycles · anidado">−</td>
+<td class="p" title="ncycles · admite_iterador">+</td>
+<td class="n" title="ncycles · diferido">−</td>
+<td class="n" title="ncycles · parcial">−</td>
+<td class="p" title="ncycles · admite_vacio">+</td>
+<td class="p" title="ncycles · admite_uno">+</td>
+<td class="p" title="ncycles · admite_texto">+</td>
+<td class="n" title="ncycles · conserva_longitud">−</td>
+<td class="n" title="ncycles · invariante_inversion">−</td>
+<td class="n" title="ncycles · conserva_orden">−</td>
+<td class="n" title="ncycles · idempotente">−</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>15 &nbsp; <small>more_itertools</small> all_equal</th>
+<td class="n" title="all_equal · iterador">−</td>
+<td class="p" title="all_equal · escalar">+</td>
+<td class="z" title="all_equal · anidado">·</td>
+<td class="p" title="all_equal · admite_iterador">+</td>
+<td class="n" title="all_equal · diferido">−</td>
+<td class="p" title="all_equal · parcial">+</td>
+<td class="p" title="all_equal · admite_vacio">+</td>
+<td class="p" title="all_equal · admite_uno">+</td>
+<td class="p" title="all_equal · admite_texto">+</td>
+<td class="z" title="all_equal · conserva_longitud">·</td>
+<td class="p" title="all_equal · invariante_inversion">+</td>
+<td class="z" title="all_equal · conserva_orden">·</td>
+<td class="z" title="all_equal · idempotente">·</td>
+</tr>
+<tr><th>15 &nbsp; <small>toolz</small> isdistinct</th>
+<td class="n" title="isdistinct · iterador">−</td>
+<td class="p" title="isdistinct · escalar">+</td>
+<td class="z" title="isdistinct · anidado">·</td>
+<td class="p" title="isdistinct · admite_iterador">+</td>
+<td class="n" title="isdistinct · diferido">−</td>
+<td class="p" title="isdistinct · parcial">+</td>
+<td class="p" title="isdistinct · admite_vacio">+</td>
+<td class="p" title="isdistinct · admite_uno">+</td>
+<td class="p" title="isdistinct · admite_texto">+</td>
+<td class="z" title="isdistinct · conserva_longitud">·</td>
+<td class="p" title="isdistinct · invariante_inversion">+</td>
+<td class="z" title="isdistinct · conserva_orden">·</td>
+<td class="z" title="isdistinct · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>16 &nbsp; <small>more_itertools</small> nth</th>
+<td class="n" title="nth · iterador">−</td>
+<td class="p" title="nth · escalar">+</td>
+<td class="z" title="nth · anidado">·</td>
+<td class="p" title="nth · admite_iterador">+</td>
+<td class="n" title="nth · diferido">−</td>
+<td class="p" title="nth · parcial">+</td>
+<td class="p" title="nth · admite_vacio">+</td>
+<td class="p" title="nth · admite_uno">+</td>
+<td class="p" title="nth · admite_texto">+</td>
+<td class="z" title="nth · conserva_longitud">·</td>
+<td class="n" title="nth · invariante_inversion">−</td>
+<td class="z" title="nth · conserva_orden">·</td>
+<td class="z" title="nth · idempotente">·</td>
+</tr>
+<tr><th>16 &nbsp; <small>more_itertools</small> first_true</th>
+<td class="n" title="first_true · iterador">−</td>
+<td class="p" title="first_true · escalar">+</td>
+<td class="z" title="first_true · anidado">·</td>
+<td class="p" title="first_true · admite_iterador">+</td>
+<td class="n" title="first_true · diferido">−</td>
+<td class="p" title="first_true · parcial">+</td>
+<td class="p" title="first_true · admite_vacio">+</td>
+<td class="p" title="first_true · admite_uno">+</td>
+<td class="p" title="first_true · admite_texto">+</td>
+<td class="z" title="first_true · conserva_longitud">·</td>
+<td class="n" title="first_true · invariante_inversion">−</td>
+<td class="z" title="first_true · conserva_orden">·</td>
+<td class="z" title="first_true · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>17 &nbsp; <small>more_itertools</small> dotproduct</th>
+<td class="n" title="dotproduct · iterador">−</td>
+<td class="p" title="dotproduct · escalar">+</td>
+<td class="z" title="dotproduct · anidado">·</td>
+<td class="p" title="dotproduct · admite_iterador">+</td>
+<td class="n" title="dotproduct · diferido">−</td>
+<td class="p" title="dotproduct · parcial">+</td>
+<td class="p" title="dotproduct · admite_vacio">+</td>
+<td class="p" title="dotproduct · admite_uno">+</td>
+<td class="n" title="dotproduct · admite_texto">−</td>
+<td class="z" title="dotproduct · conserva_longitud">·</td>
+<td class="n" title="dotproduct · invariante_inversion">−</td>
+<td class="z" title="dotproduct · conserva_orden">·</td>
+<td class="z" title="dotproduct · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>18 &nbsp; <small>toolz</small> first</th>
+<td class="n" title="first · iterador">−</td>
+<td class="p" title="first · escalar">+</td>
+<td class="z" title="first · anidado">·</td>
+<td class="p" title="first · admite_iterador">+</td>
+<td class="n" title="first · diferido">−</td>
+<td class="p" title="first · parcial">+</td>
+<td class="n" title="first · admite_vacio">−</td>
+<td class="p" title="first · admite_uno">+</td>
+<td class="p" title="first · admite_texto">+</td>
+<td class="z" title="first · conserva_longitud">·</td>
+<td class="n" title="first · invariante_inversion">−</td>
+<td class="z" title="first · conserva_orden">·</td>
+<td class="z" title="first · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>19 &nbsp; <small>toolz</small> second</th>
+<td class="n" title="second · iterador">−</td>
+<td class="p" title="second · escalar">+</td>
+<td class="z" title="second · anidado">·</td>
+<td class="p" title="second · admite_iterador">+</td>
+<td class="n" title="second · diferido">−</td>
+<td class="p" title="second · parcial">+</td>
+<td class="n" title="second · admite_vacio">−</td>
+<td class="n" title="second · admite_uno">−</td>
+<td class="p" title="second · admite_texto">+</td>
+<td class="z" title="second · conserva_longitud">·</td>
+<td class="n" title="second · invariante_inversion">−</td>
+<td class="z" title="second · conserva_orden">·</td>
+<td class="z" title="second · idempotente">·</td>
+</tr>
+<tr><th>19 &nbsp; <small>toolz</small> nth</th>
+<td class="n" title="nth · iterador">−</td>
+<td class="p" title="nth · escalar">+</td>
+<td class="z" title="nth · anidado">·</td>
+<td class="p" title="nth · admite_iterador">+</td>
+<td class="n" title="nth · diferido">−</td>
+<td class="p" title="nth · parcial">+</td>
+<td class="n" title="nth · admite_vacio">−</td>
+<td class="n" title="nth · admite_uno">−</td>
+<td class="p" title="nth · admite_texto">+</td>
+<td class="z" title="nth · conserva_longitud">·</td>
+<td class="n" title="nth · invariante_inversion">−</td>
+<td class="z" title="nth · conserva_orden">·</td>
+<td class="z" title="nth · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>20 &nbsp; <small>more_itertools</small> consume</th>
+<td class="n" title="consume · iterador">−</td>
+<td class="p" title="consume · escalar">+</td>
+<td class="z" title="consume · anidado">·</td>
+<td class="p" title="consume · admite_iterador">+</td>
+<td class="n" title="consume · diferido">−</td>
+<td class="n" title="consume · parcial">−</td>
+<td class="p" title="consume · admite_vacio">+</td>
+<td class="p" title="consume · admite_uno">+</td>
+<td class="p" title="consume · admite_texto">+</td>
+<td class="z" title="consume · conserva_longitud">·</td>
+<td class="p" title="consume · invariante_inversion">+</td>
+<td class="z" title="consume · conserva_orden">·</td>
+<td class="z" title="consume · idempotente">·</td>
+</tr>
+<tr><th>20 &nbsp; <small>more_itertools</small> quantify</th>
+<td class="n" title="quantify · iterador">−</td>
+<td class="p" title="quantify · escalar">+</td>
+<td class="z" title="quantify · anidado">·</td>
+<td class="p" title="quantify · admite_iterador">+</td>
+<td class="n" title="quantify · diferido">−</td>
+<td class="n" title="quantify · parcial">−</td>
+<td class="p" title="quantify · admite_vacio">+</td>
+<td class="p" title="quantify · admite_uno">+</td>
+<td class="p" title="quantify · admite_texto">+</td>
+<td class="z" title="quantify · conserva_longitud">·</td>
+<td class="p" title="quantify · invariante_inversion">+</td>
+<td class="z" title="quantify · conserva_orden">·</td>
+<td class="z" title="quantify · idempotente">·</td>
+</tr>
+<tr><th>20 &nbsp; <small>toolz</small> count</th>
+<td class="n" title="count · iterador">−</td>
+<td class="p" title="count · escalar">+</td>
+<td class="z" title="count · anidado">·</td>
+<td class="p" title="count · admite_iterador">+</td>
+<td class="n" title="count · diferido">−</td>
+<td class="n" title="count · parcial">−</td>
+<td class="p" title="count · admite_vacio">+</td>
+<td class="p" title="count · admite_uno">+</td>
+<td class="p" title="count · admite_texto">+</td>
+<td class="z" title="count · conserva_longitud">·</td>
+<td class="p" title="count · invariante_inversion">+</td>
+<td class="z" title="count · conserva_orden">·</td>
+<td class="z" title="count · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>21 &nbsp; <small>more_itertools</small> sum_of_squares</th>
+<td class="n" title="sum_of_squares · iterador">−</td>
+<td class="p" title="sum_of_squares · escalar">+</td>
+<td class="z" title="sum_of_squares · anidado">·</td>
+<td class="p" title="sum_of_squares · admite_iterador">+</td>
+<td class="n" title="sum_of_squares · diferido">−</td>
+<td class="n" title="sum_of_squares · parcial">−</td>
+<td class="p" title="sum_of_squares · admite_vacio">+</td>
+<td class="p" title="sum_of_squares · admite_uno">+</td>
+<td class="n" title="sum_of_squares · admite_texto">−</td>
+<td class="z" title="sum_of_squares · conserva_longitud">·</td>
+<td class="p" title="sum_of_squares · invariante_inversion">+</td>
+<td class="z" title="sum_of_squares · conserva_orden">·</td>
+<td class="z" title="sum_of_squares · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>22 &nbsp; <small>toolz</small> last</th>
+<td class="n" title="last · iterador">−</td>
+<td class="p" title="last · escalar">+</td>
+<td class="z" title="last · anidado">·</td>
+<td class="p" title="last · admite_iterador">+</td>
+<td class="n" title="last · diferido">−</td>
+<td class="n" title="last · parcial">−</td>
+<td class="n" title="last · admite_vacio">−</td>
+<td class="p" title="last · admite_uno">+</td>
+<td class="p" title="last · admite_texto">+</td>
+<td class="z" title="last · conserva_longitud">·</td>
+<td class="n" title="last · invariante_inversion">−</td>
+<td class="z" title="last · conserva_orden">·</td>
+<td class="z" title="last · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>23 &nbsp; <small>more_itertools</small> polynomial_eval</th>
+<td class="n" title="polynomial_eval · iterador">−</td>
+<td class="p" title="polynomial_eval · escalar">+</td>
+<td class="z" title="polynomial_eval · anidado">·</td>
+<td class="n" title="polynomial_eval · admite_iterador">−</td>
+<td class="z" title="polynomial_eval · diferido">·</td>
+<td class="z" title="polynomial_eval · parcial">·</td>
+<td class="p" title="polynomial_eval · admite_vacio">+</td>
+<td class="p" title="polynomial_eval · admite_uno">+</td>
+<td class="n" title="polynomial_eval · admite_texto">−</td>
+<td class="z" title="polynomial_eval · conserva_longitud">·</td>
+<td class="n" title="polynomial_eval · invariante_inversion">−</td>
+<td class="z" title="polynomial_eval · conserva_orden">·</td>
+<td class="z" title="polynomial_eval · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>24 &nbsp; <small>toolz</small> get</th>
+<td class="n" title="get · iterador">−</td>
+<td class="p" title="get · escalar">+</td>
+<td class="z" title="get · anidado">·</td>
+<td class="n" title="get · admite_iterador">−</td>
+<td class="z" title="get · diferido">·</td>
+<td class="z" title="get · parcial">·</td>
+<td class="n" title="get · admite_vacio">−</td>
+<td class="n" title="get · admite_uno">−</td>
+<td class="p" title="get · admite_texto">+</td>
+<td class="z" title="get · conserva_longitud">·</td>
+<td class="n" title="get · invariante_inversion">−</td>
+<td class="z" title="get · conserva_orden">·</td>
+<td class="z" title="get · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>25 &nbsp; <small>more_itertools</small> partition</th>
+<td class="n" title="partition · iterador">−</td>
+<td class="n" title="partition · escalar">−</td>
+<td class="p" title="partition · anidado">+</td>
+<td class="p" title="partition · admite_iterador">+</td>
+<td class="p" title="partition · diferido">+</td>
+<td class="p" title="partition · parcial">+</td>
+<td class="p" title="partition · admite_vacio">+</td>
+<td class="p" title="partition · admite_uno">+</td>
+<td class="p" title="partition · admite_texto">+</td>
+<td class="n" title="partition · conserva_longitud">−</td>
+<td class="n" title="partition · invariante_inversion">−</td>
+<td class="z" title="partition · conserva_orden">·</td>
+<td class="z" title="partition · idempotente">·</td>
+</tr>
+<tr><th>25 &nbsp; <small>more_itertools</small> before_and_after</th>
+<td class="n" title="before_and_after · iterador">−</td>
+<td class="n" title="before_and_after · escalar">−</td>
+<td class="p" title="before_and_after · anidado">+</td>
+<td class="p" title="before_and_after · admite_iterador">+</td>
+<td class="p" title="before_and_after · diferido">+</td>
+<td class="p" title="before_and_after · parcial">+</td>
+<td class="p" title="before_and_after · admite_vacio">+</td>
+<td class="p" title="before_and_after · admite_uno">+</td>
+<td class="p" title="before_and_after · admite_texto">+</td>
+<td class="n" title="before_and_after · conserva_longitud">−</td>
+<td class="n" title="before_and_after · invariante_inversion">−</td>
+<td class="z" title="before_and_after · conserva_orden">·</td>
+<td class="z" title="before_and_after · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>26 &nbsp; <small>toolz</small> peekn</th>
+<td class="n" title="peekn · iterador">−</td>
+<td class="n" title="peekn · escalar">−</td>
+<td class="p" title="peekn · anidado">+</td>
+<td class="p" title="peekn · admite_iterador">+</td>
+<td class="n" title="peekn · diferido">−</td>
+<td class="p" title="peekn · parcial">+</td>
+<td class="p" title="peekn · admite_vacio">+</td>
+<td class="p" title="peekn · admite_uno">+</td>
+<td class="p" title="peekn · admite_texto">+</td>
+<td class="n" title="peekn · conserva_longitud">−</td>
+<td class="n" title="peekn · invariante_inversion">−</td>
+<td class="z" title="peekn · conserva_orden">·</td>
+<td class="z" title="peekn · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>27 &nbsp; <small>toolz</small> peek</th>
+<td class="n" title="peek · iterador">−</td>
+<td class="n" title="peek · escalar">−</td>
+<td class="p" title="peek · anidado">+</td>
+<td class="p" title="peek · admite_iterador">+</td>
+<td class="n" title="peek · diferido">−</td>
+<td class="p" title="peek · parcial">+</td>
+<td class="n" title="peek · admite_vacio">−</td>
+<td class="p" title="peek · admite_uno">+</td>
+<td class="p" title="peek · admite_texto">+</td>
+<td class="n" title="peek · conserva_longitud">−</td>
+<td class="n" title="peek · invariante_inversion">−</td>
+<td class="z" title="peek · conserva_orden">·</td>
+<td class="z" title="peek · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>28 &nbsp; <small>boltons</small> chunked</th>
+<td class="n" title="chunked · iterador">−</td>
+<td class="n" title="chunked · escalar">−</td>
+<td class="p" title="chunked · anidado">+</td>
+<td class="p" title="chunked · admite_iterador">+</td>
+<td class="n" title="chunked · diferido">−</td>
+<td class="n" title="chunked · parcial">−</td>
+<td class="p" title="chunked · admite_vacio">+</td>
+<td class="p" title="chunked · admite_uno">+</td>
+<td class="p" title="chunked · admite_texto">+</td>
+<td class="n" title="chunked · conserva_longitud">−</td>
+<td class="n" title="chunked · invariante_inversion">−</td>
+<td class="z" title="chunked · conserva_orden">·</td>
+<td class="z" title="chunked · idempotente">·</td>
+</tr>
+<tr><th>28 &nbsp; <small>boltons</small> pairwise</th>
+<td class="n" title="pairwise · iterador">−</td>
+<td class="n" title="pairwise · escalar">−</td>
+<td class="p" title="pairwise · anidado">+</td>
+<td class="p" title="pairwise · admite_iterador">+</td>
+<td class="n" title="pairwise · diferido">−</td>
+<td class="n" title="pairwise · parcial">−</td>
+<td class="p" title="pairwise · admite_vacio">+</td>
+<td class="p" title="pairwise · admite_uno">+</td>
+<td class="p" title="pairwise · admite_texto">+</td>
+<td class="n" title="pairwise · conserva_longitud">−</td>
+<td class="n" title="pairwise · invariante_inversion">−</td>
+<td class="z" title="pairwise · conserva_orden">·</td>
+<td class="z" title="pairwise · idempotente">·</td>
+</tr>
+<tr><th>28 &nbsp; <small>boltons</small> windowed</th>
+<td class="n" title="windowed · iterador">−</td>
+<td class="n" title="windowed · escalar">−</td>
+<td class="p" title="windowed · anidado">+</td>
+<td class="p" title="windowed · admite_iterador">+</td>
+<td class="n" title="windowed · diferido">−</td>
+<td class="n" title="windowed · parcial">−</td>
+<td class="p" title="windowed · admite_vacio">+</td>
+<td class="p" title="windowed · admite_uno">+</td>
+<td class="p" title="windowed · admite_texto">+</td>
+<td class="n" title="windowed · conserva_longitud">−</td>
+<td class="n" title="windowed · invariante_inversion">−</td>
+<td class="z" title="windowed · conserva_orden">·</td>
+<td class="z" title="windowed · idempotente">·</td>
+</tr>
+<tr><th>28 &nbsp; <small>boltons</small> partition</th>
+<td class="n" title="partition · iterador">−</td>
+<td class="n" title="partition · escalar">−</td>
+<td class="p" title="partition · anidado">+</td>
+<td class="p" title="partition · admite_iterador">+</td>
+<td class="n" title="partition · diferido">−</td>
+<td class="n" title="partition · parcial">−</td>
+<td class="p" title="partition · admite_vacio">+</td>
+<td class="p" title="partition · admite_uno">+</td>
+<td class="p" title="partition · admite_texto">+</td>
+<td class="n" title="partition · conserva_longitud">−</td>
+<td class="n" title="partition · invariante_inversion">−</td>
+<td class="z" title="partition · conserva_orden">·</td>
+<td class="z" title="partition · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>29 &nbsp; <small>toolz</small> frequencies</th>
+<td class="n" title="frequencies · iterador">−</td>
+<td class="n" title="frequencies · escalar">−</td>
+<td class="z" title="frequencies · anidado">·</td>
+<td class="p" title="frequencies · admite_iterador">+</td>
+<td class="n" title="frequencies · diferido">−</td>
+<td class="n" title="frequencies · parcial">−</td>
+<td class="p" title="frequencies · admite_vacio">+</td>
+<td class="p" title="frequencies · admite_uno">+</td>
+<td class="p" title="frequencies · admite_texto">+</td>
+<td class="z" title="frequencies · conserva_longitud">·</td>
+<td class="p" title="frequencies · invariante_inversion">+</td>
+<td class="z" title="frequencies · conserva_orden">·</td>
+<td class="z" title="frequencies · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>30 &nbsp; <small>toolz</small> groupby</th>
+<td class="n" title="groupby · iterador">−</td>
+<td class="n" title="groupby · escalar">−</td>
+<td class="z" title="groupby · anidado">·</td>
+<td class="p" title="groupby · admite_iterador">+</td>
+<td class="n" title="groupby · diferido">−</td>
+<td class="n" title="groupby · parcial">−</td>
+<td class="p" title="groupby · admite_vacio">+</td>
+<td class="p" title="groupby · admite_uno">+</td>
+<td class="n" title="groupby · admite_texto">−</td>
+<td class="z" title="groupby · conserva_longitud">·</td>
+<td class="p" title="groupby · invariante_inversion">+</td>
+<td class="z" title="groupby · conserva_orden">·</td>
+<td class="z" title="groupby · idempotente">·</td>
+</tr>
+<tr><th>30 &nbsp; <small>toolz</small> reduceby</th>
+<td class="n" title="reduceby · iterador">−</td>
+<td class="n" title="reduceby · escalar">−</td>
+<td class="z" title="reduceby · anidado">·</td>
+<td class="p" title="reduceby · admite_iterador">+</td>
+<td class="n" title="reduceby · diferido">−</td>
+<td class="n" title="reduceby · parcial">−</td>
+<td class="p" title="reduceby · admite_vacio">+</td>
+<td class="p" title="reduceby · admite_uno">+</td>
+<td class="n" title="reduceby · admite_texto">−</td>
+<td class="z" title="reduceby · conserva_longitud">·</td>
+<td class="p" title="reduceby · invariante_inversion">+</td>
+<td class="z" title="reduceby · conserva_orden">·</td>
+<td class="z" title="reduceby · idempotente">·</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>31 &nbsp; <small>more_itertools</small> take</th>
+<td class="n" title="take · iterador">−</td>
+<td class="n" title="take · escalar">−</td>
+<td class="n" title="take · anidado">−</td>
+<td class="p" title="take · admite_iterador">+</td>
+<td class="n" title="take · diferido">−</td>
+<td class="p" title="take · parcial">+</td>
+<td class="p" title="take · admite_vacio">+</td>
+<td class="p" title="take · admite_uno">+</td>
+<td class="p" title="take · admite_texto">+</td>
+<td class="n" title="take · conserva_longitud">−</td>
+<td class="n" title="take · invariante_inversion">−</td>
+<td class="p" title="take · conserva_orden">+</td>
+<td class="p" title="take · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>32 &nbsp; <small>boltons</small> lstrip</th>
+<td class="n" title="lstrip · iterador">−</td>
+<td class="n" title="lstrip · escalar">−</td>
+<td class="n" title="lstrip · anidado">−</td>
+<td class="p" title="lstrip · admite_iterador">+</td>
+<td class="n" title="lstrip · diferido">−</td>
+<td class="n" title="lstrip · parcial">−</td>
+<td class="p" title="lstrip · admite_vacio">+</td>
+<td class="p" title="lstrip · admite_uno">+</td>
+<td class="p" title="lstrip · admite_texto">+</td>
+<td class="p" title="lstrip · conserva_longitud">+</td>
+<td class="n" title="lstrip · invariante_inversion">−</td>
+<td class="p" title="lstrip · conserva_orden">+</td>
+<td class="p" title="lstrip · idempotente">+</td>
+</tr>
+<tr><th>32 &nbsp; <small>boltons</small> rstrip</th>
+<td class="n" title="rstrip · iterador">−</td>
+<td class="n" title="rstrip · escalar">−</td>
+<td class="n" title="rstrip · anidado">−</td>
+<td class="p" title="rstrip · admite_iterador">+</td>
+<td class="n" title="rstrip · diferido">−</td>
+<td class="n" title="rstrip · parcial">−</td>
+<td class="p" title="rstrip · admite_vacio">+</td>
+<td class="p" title="rstrip · admite_uno">+</td>
+<td class="p" title="rstrip · admite_texto">+</td>
+<td class="p" title="rstrip · conserva_longitud">+</td>
+<td class="n" title="rstrip · invariante_inversion">−</td>
+<td class="p" title="rstrip · conserva_orden">+</td>
+<td class="p" title="rstrip · idempotente">+</td>
+</tr>
+<tr><th>32 &nbsp; <small>boltons</small> strip</th>
+<td class="n" title="strip · iterador">−</td>
+<td class="n" title="strip · escalar">−</td>
+<td class="n" title="strip · anidado">−</td>
+<td class="p" title="strip · admite_iterador">+</td>
+<td class="n" title="strip · diferido">−</td>
+<td class="n" title="strip · parcial">−</td>
+<td class="p" title="strip · admite_vacio">+</td>
+<td class="p" title="strip · admite_uno">+</td>
+<td class="p" title="strip · admite_texto">+</td>
+<td class="p" title="strip · conserva_longitud">+</td>
+<td class="n" title="strip · invariante_inversion">−</td>
+<td class="p" title="strip · conserva_orden">+</td>
+<td class="p" title="strip · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>33 &nbsp; <small>toolz</small> topk</th>
+<td class="n" title="topk · iterador">−</td>
+<td class="n" title="topk · escalar">−</td>
+<td class="n" title="topk · anidado">−</td>
+<td class="p" title="topk · admite_iterador">+</td>
+<td class="n" title="topk · diferido">−</td>
+<td class="n" title="topk · parcial">−</td>
+<td class="p" title="topk · admite_vacio">+</td>
+<td class="p" title="topk · admite_uno">+</td>
+<td class="p" title="topk · admite_texto">+</td>
+<td class="n" title="topk · conserva_longitud">−</td>
+<td class="p" title="topk · invariante_inversion">+</td>
+<td class="u" title="topk · conserva_orden">?</td>
+<td class="p" title="topk · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>34 &nbsp; <small>toolz</small> tail</th>
+<td class="n" title="tail · iterador">−</td>
+<td class="n" title="tail · escalar">−</td>
+<td class="n" title="tail · anidado">−</td>
+<td class="p" title="tail · admite_iterador">+</td>
+<td class="n" title="tail · diferido">−</td>
+<td class="n" title="tail · parcial">−</td>
+<td class="p" title="tail · admite_vacio">+</td>
+<td class="p" title="tail · admite_uno">+</td>
+<td class="p" title="tail · admite_texto">+</td>
+<td class="n" title="tail · conserva_longitud">−</td>
+<td class="n" title="tail · invariante_inversion">−</td>
+<td class="p" title="tail · conserva_orden">+</td>
+<td class="p" title="tail · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>35 &nbsp; <small>more_itertools</small> polynomial_from_roots</th>
+<td class="n" title="polynomial_from_roots · iterador">−</td>
+<td class="n" title="polynomial_from_roots · escalar">−</td>
+<td class="n" title="polynomial_from_roots · anidado">−</td>
+<td class="p" title="polynomial_from_roots · admite_iterador">+</td>
+<td class="n" title="polynomial_from_roots · diferido">−</td>
+<td class="n" title="polynomial_from_roots · parcial">−</td>
+<td class="p" title="polynomial_from_roots · admite_vacio">+</td>
+<td class="p" title="polynomial_from_roots · admite_uno">+</td>
+<td class="n" title="polynomial_from_roots · admite_texto">−</td>
+<td class="n" title="polynomial_from_roots · conserva_longitud">−</td>
+<td class="p" title="polynomial_from_roots · invariante_inversion">+</td>
+<td class="n" title="polynomial_from_roots · conserva_orden">−</td>
+<td class="n" title="polynomial_from_roots · idempotente">−</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>36 &nbsp; <small>more_itertools</small> nth_combination</th>
+<td class="n" title="nth_combination · iterador">−</td>
+<td class="n" title="nth_combination · escalar">−</td>
+<td class="n" title="nth_combination · anidado">−</td>
+<td class="p" title="nth_combination · admite_iterador">+</td>
+<td class="n" title="nth_combination · diferido">−</td>
+<td class="n" title="nth_combination · parcial">−</td>
+<td class="n" title="nth_combination · admite_vacio">−</td>
+<td class="n" title="nth_combination · admite_uno">−</td>
+<td class="p" title="nth_combination · admite_texto">+</td>
+<td class="n" title="nth_combination · conserva_longitud">−</td>
+<td class="n" title="nth_combination · invariante_inversion">−</td>
+<td class="p" title="nth_combination · conserva_orden">+</td>
+<td class="p" title="nth_combination · idempotente">+</td>
+</tr>
+</tbody>
+<tbody>
+<tr><th>37 &nbsp; <small>more_itertools</small> polynomial_derivative</th>
+<td class="n" title="polynomial_derivative · iterador">−</td>
+<td class="n" title="polynomial_derivative · escalar">−</td>
+<td class="n" title="polynomial_derivative · anidado">−</td>
+<td class="n" title="polynomial_derivative · admite_iterador">−</td>
+<td class="z" title="polynomial_derivative · diferido">·</td>
+<td class="z" title="polynomial_derivative · parcial">·</td>
+<td class="p" title="polynomial_derivative · admite_vacio">+</td>
+<td class="p" title="polynomial_derivative · admite_uno">+</td>
+<td class="p" title="polynomial_derivative · admite_texto">+</td>
+<td class="n" title="polynomial_derivative · conserva_longitud">−</td>
+<td class="n" title="polynomial_derivative · invariante_inversion">−</td>
+<td class="n" title="polynomial_derivative · conserva_orden">−</td>
+<td class="n" title="polynomial_derivative · idempotente">−</td>
+</tr>
+</tbody>
+</table></div><p>Filas ordenadas por las 13 observaciones. El número solo identifica perfiles. toolz es el conjunto externo. Las llamadas usan los parámetros de la batería.</p><h2 id="pares">Entradas que distinguen los pares</h2><p>Desplegá un par para ver una entrada breve y las dos salidas normalizadas. Las coincidencias pendientes requieren más evidencia.</p>
+<details><summary><small>boltons</small> lstrip &nbsp; / &nbsp; <small>boltons</small> rstrip · adicional</summary>
+<pre>entrada   [None, 1, 2]
+salida_a   [1, 2]
+salida_b   [None, 1, 2]</pre>
+</details>
+<details><summary><small>boltons</small> lstrip &nbsp; / &nbsp; <small>boltons</small> strip · adicional</summary>
+<pre>entrada   [1, 2, None]
+salida_a   [1, 2, None]
+salida_b   [1, 2]</pre>
+</details>
+<details><summary><small>boltons</small> rstrip &nbsp; / &nbsp; <small>boltons</small> strip · adicional</summary>
+<pre>entrada   [None, 1, 2]
+salida_a   [None, 1, 2]
+salida_b   [1, 2]</pre>
+</details>
+<details><summary><small>more_itertools</small> all_equal &nbsp; / &nbsp; <small>toolz</small> isdistinct · adicional</summary>
+<pre>entrada   [None, 1, 2]
+salida_a   False
+salida_b   True</pre>
+</details>
+<details><summary><small>more_itertools</small> grouper &nbsp; / &nbsp; <small>toolz</small> partition · desafio</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [-3, 0], [2, 1], [1, None]]
+salida_b   [[1, 1], [-3, 0], [2, 1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> grouper &nbsp; / &nbsp; <small>toolz</small> partition_all · desafio</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [-3, 0], [2, 1], [1, None]]
+salida_b   [[1, 1], [-3, 0], [2, 1], [1]]</pre>
+</details>
+<details><summary><small>toolz</small> partition &nbsp; / &nbsp; <small>toolz</small> partition_all · desafio</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [-3, 0], [2, 1]]
+salida_b   [[1, 1], [-3, 0], [2, 1], [1]]</pre>
+</details>
+<details><summary><small>boltons</small> chunked &nbsp; / &nbsp; <small>boltons</small> pairwise · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [-3, 0], [2, 1], [1]]
+salida_b   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]</pre>
+</details>
+<details><summary><small>boltons</small> chunked &nbsp; / &nbsp; <small>boltons</small> partition · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [-3, 0], [2, 1], [1]]
+salida_b   [[1, 1, -3, 2, 1, 1], [0]]</pre>
+</details>
+<details><summary><small>boltons</small> chunked &nbsp; / &nbsp; <small>boltons</small> windowed · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [-3, 0], [2, 1], [1]]
+salida_b   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]</pre>
+</details>
+<details><summary><small>boltons</small> pairwise &nbsp; / &nbsp; <small>boltons</small> partition · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]
+salida_b   [[1, 1, -3, 2, 1, 1], [0]]</pre>
+</details>
+<details><summary><small>boltons</small> partition &nbsp; / &nbsp; <small>boltons</small> windowed · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1, -3, 2, 1, 1], [0]]
+salida_b   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> before_and_after &nbsp; / &nbsp; <small>more_itertools</small> partition · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1, -3], [0, 2, 1, 1]]
+salida_b   [[0], [1, 1, -3, 2, 1, 1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> consume &nbsp; / &nbsp; <small>more_itertools</small> quantify · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   None
+salida_b   6</pre>
+</details>
+<details><summary><small>more_itertools</small> consume &nbsp; / &nbsp; <small>toolz</small> count · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   None
+salida_b   7</pre>
+</details>
+<details><summary><small>more_itertools</small> first_true &nbsp; / &nbsp; <small>more_itertools</small> nth · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   1
+salida_b   -3</pre>
+</details>
+<details><summary><small>more_itertools</small> grouper &nbsp; / &nbsp; <small>more_itertools</small> sliding_window · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [-3, 0], [2, 1], [1, None]]
+salida_b   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> powerset &nbsp; / &nbsp; <small>more_itertools</small> subslices · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[], [1], [1], [-3], [0], [2], [1], [1], [1, 1], [1, -3], [1, 0], [1, 2], [1, 1], [1, 1], [1, -3], [1, 0], [1, 2], [1, 1], [1, 1], [-3, 0], [-3, 2], [-3, 1], [-3, 1], [0, 2], [0, 1], [0, 1], [2, 1], [2, 1], [1, 1], [1, 1, -3], [1, 1, 0], [1, 1, 2], [1, 1, 1], [1, 1, 1], [1, -3, 0], [1, -3, 2], [1, -3, 1], [1, -3, 1], [1, 0, 2], [1, 0, 1], [1, 0, 1], [1, 2, 1], [1, 2, 1], [1, 1, 1], [1, -3, 0], [1, -3, 2], [1, -3, 1], [1, -3, 1], [1, 0, 2], [1, 0, 1], [1, 0, 1], [1, 2, 1], [1, 2, 1], [1, 1, 1], [-3, 0, 2], [-3, 0, 1], [-3, 0, 1], [-3, 2, 1], [-3, 2, 1], [-3, 1, 1], [0, 2, 1], [0, 2, 1], [0, 1, 1], [2, 1, 1], [1, 1, -3, 0], [1, 1, -3, 2], [1, 1, -3, 1], [1, 1, -3, 1], [1, 1, 0, 2], [1, 1, 0, 1], [1, 1, 0, 1], [1, 1, 2, 1], [1, 1, 2, 1], [1, 1, 1, 1], [1, -3, 0, 2], [1, -3, 0, 1], [1, -3, 0, 1], [1, -3, 2, 1], [1, -3, 2, 1], [1, -3, 1, 1], [1, 0, 2, 1], [1, 0, 2, 1], [1, 0, 1, 1], [1, 2, 1, 1], [1, -3, 0, 2], [1, -3, 0, 1], [1, -3, 0, 1], [1, -3, 2, 1], [1, -3, 2, 1], [1, -3, 1, 1], [1, 0, 2, 1], [1, 0, 2, 1], [1, 0, 1, 1], [1, 2, 1, 1], [-3, 0, 2, 1], [-3, 0, 2, 1], [-3, 0, 1, 1], [-3, 2, 1, 1], [0, 2, 1, 1], [1, 1, -3, 0, 2], [1, 1, -3, 0, 1], [1, 1, -3, 0, 1], [1, 1, -3, 2, 1], [1, 1, -3, 2, 1], [1, 1, -3, 1, 1], [1, 1, 0, 2, 1], [1, 1, 0, 2, 1], [1, 1, 0, 1, 1], [1, 1, 2, 1, 1], [1, -3, 0, 2, 1], [1, -3, 0, 2, 1], [1, -3, 0, 1, 1], [1, -3, 2, 1, 1], [1, 0, 2, 1, 1], [1, -3, 0, 2, 1], [1, -3, 0, 2, 1], [1, -3, 0, 1, 1], [1, -3, 2, 1, 1], [1, 0, 2, 1, 1], [-3, 0, 2, 1, 1], [1, 1, -3, 0, 2, 1], [1, 1, -3, 0, 2, 1], [1, 1, -3, 0, 1, 1], [1, 1, -3, 2, 1, 1], [1, 1, 0, 2, 1, 1], [1, -3, 0, 2, 1, 1], [1, -3, 0, 2, 1, 1], [1, 1, -3, 0, 2, 1, 1]]
+salida_b   [[1], [1, 1], [1, 1, -3], [1, 1, -3, 0], [1, 1, -3, 0, 2], [1, 1, -3, 0, 2, 1], [1, 1, -3, 0, 2, 1, 1], [1], [1, -3], [1, -3, 0], [1, -3, 0, 2], [1, -3, 0, 2, 1], [1, -3, 0, 2, 1, 1], [-3], [-3, 0], [-3, 0, 2], [-3, 0, 2, 1], [-3, 0, 2, 1, 1], [0], [0, 2], [0, 2, 1], [0, 2, 1, 1], [2], [2, 1], [2, 1, 1], [1], [1, 1], [1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> prepend &nbsp; / &nbsp; <small>toolz</small> cons · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [1, 1, 1, -3, 0, 2, 1, 1]
+salida_b   [0, 1, 1, -3, 0, 2, 1, 1]</pre>
+</details>
+<details><summary><small>more_itertools</small> quantify &nbsp; / &nbsp; <small>toolz</small> count · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   6
+salida_b   7</pre>
+</details>
+<details><summary><small>more_itertools</small> sliding_window &nbsp; / &nbsp; <small>toolz</small> partition · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]
+salida_b   [[1, 1], [-3, 0], [2, 1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> sliding_window &nbsp; / &nbsp; <small>toolz</small> partition_all · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]
+salida_b   [[1, 1], [-3, 0], [2, 1], [1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> triplewise &nbsp; / &nbsp; <small>toolz</small> sliding_window · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [[1, 1, -3], [1, -3, 0], [-3, 0, 2], [0, 2, 1], [2, 1, 1]]
+salida_b   [[1, 1], [1, -3], [-3, 0], [0, 2], [2, 1], [1, 1]]</pre>
+</details>
+<details><summary><small>more_itertools</small> unique_everseen &nbsp; / &nbsp; <small>toolz</small> take · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [1, -3, 0, 2]
+salida_b   [1, 1]</pre>
+</details>
+<details><summary><small>toolz</small> drop &nbsp; / &nbsp; <small>toolz</small> take_nth · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [-3, 0, 2, 1, 1]
+salida_b   [1, -3, 2, 1]</pre>
+</details>
+<details><summary><small>toolz</small> groupby &nbsp; / &nbsp; <small>toolz</small> reduceby · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   {&#x27;0&#x27;: [0], &#x27;1&#x27;: [1, 1, 1, 1], &#x27;2&#x27;: [2], &#x27;3&#x27;: [-3]}
+salida_b   {&#x27;0&#x27;: 0, &#x27;1&#x27;: 4, &#x27;2&#x27;: 2, &#x27;3&#x27;: -3}</pre>
+</details>
+<details><summary><small>toolz</small> nth &nbsp; / &nbsp; <small>toolz</small> second · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   -3
+salida_b   1</pre>
+</details>
+<details><summary><small>toolz</small> take &nbsp; / &nbsp; <small>toolz</small> unique · original</summary>
+<pre>entrada   [1, 1, -3, 0, 2, 1, 1]
+salida_a   [1, 1]
+salida_b   [1, -3, 0, 2]</pre>
+</details>
+<details><summary><small>boltons</small> pairwise &nbsp; / &nbsp; <small>boltons</small> windowed · pendiente</summary>
+<p>Sin diferencia materializada con estas entradas.</p>
+</details>
+<details><summary><small>more_itertools</small> unique_everseen &nbsp; / &nbsp; <small>toolz</small> unique · pendiente</summary>
+<p>Sin diferencia materializada con estas entradas.</p>
+</details>
+</html>
