@@ -1,0 +1,18 @@
+EJEMPLOS,FIRMA,MUTACION,checks,mod,mutation,mutation_s,name,public,public_s,same,state,valid,correct,tests,passed
+REUSE,REUSE,REUSE,4,mathutils,if L69,0.11711221299992758,clamp,ok,0.11671541199984858,True,detectada,True,True,2,2
+REUSE,REUSE,RESEARCH,3,mathutils,if L91,0.11931679600002099,ceil,ok,0.12041205099967556,True,sobrevive,True,True,4,4
+REUSE,REUSE,REUSE,3,mathutils,if L117,0.12026658600007067,floor,ok,0.11999473800005944,True,detectada,True,True,4,4
+REUSE,REUSE,REUSE,1,iterutils,,0,lstrip,ok,0.11975834399981977,True,ausente,True,True,1,1
+REUSE,REUSE,REUSE,1,iterutils,,0,rstrip,ok,0.12157591499999398,True,ausente,True,True,1,1
+REUSE,REUSE,REUSE,1,iterutils,,0,strip,ok,0.12220193500024834,True,ausente,True,True,1,1
+REUSE,REUSE,REUSE,3,iterutils,if L320,0.12462848599989229,chunked,ok,0.12023076300010871,True,detectada,True,True,1,1
+REUSE,REUSE,REUSE,8,iterutils,if L412,0.12398058299959303,chunk_ranges,ok,0.1221881790002044,True,detectada,True,True,1,1
+RESEARCH,RESEARCH,RESEARCH,3,iterutils,,0,pairwise,fallo,0.12188015399988217,False,ausente,True,False,1,0
+RESEARCH,RESEARCH,RESEARCH,0,iterutils,,0,windowed,sin ejemplos,0.12438308700029665,False,ausente,True,False,1,0
+REUSE,REUSE,REUSE,1,iterutils,if L500,0.12203225300027043,xfrange,ok,0.12140493700007937,True,detectada,True,False,3,0
+REPAIR,REUSE,REPAIR,5,iterutils,,0,frange,fallo,0.12361390400019445,True,ausente,True,False,2,1
+REUSE,REUSE,REUSE,1,iterutils,if L555,0.12130223999974987,backoff,ok,0.12546797599998172,True,detectada,True,True,6,6
+RESEARCH,RESEARCH,RESEARCH,8,iterutils,,0,partition,fallo,0.12098093699978563,False,ausente,True,False,2,1
+RESEARCH,RESEARCH,RESEARCH,3,iterutils,,0,research,ok,0.12240987699988182,False,ausente,True,False,2,0
+REPAIR,REUSE,REPAIR,7,timeutils,,0,isoparse,fallo,0.11880830500012962,True,ausente,True,False,3,1
+REUSE,REUSE,REUSE,6,timeutils,if L363,0.1203566710000814,daterange,ok,0.11981786699971053,True,detectada,True,False,7,5

@@ -1,0 +1,5 @@
+# Transferencia de guardas · análisis exploratorio
+
+Tras la generación se observó que el buscador recuperó funciones auxiliares de uso compartido. Antes de calificar las nuevas respuestas, se añade un control separado para comparar proporcionar el contexto con ejecutar directamente un patrón repetido. Los cinco casos ya tenían diagnósticos conocidos. Este control adicional no modifica los mensajes, los resultados principales ni el enrutador.
+
+Se toman únicamente ramas if con un único retorno que llama a una función privada local. Se exige igualdad estructural en al menos tres funciones públicas ajenas al lote, con el mismo nombre de primer parámetro y globals resolubles. Se reproducen las importaciones locales estándar necesarias. Si la condición provoca errores de conversión se continúa con el cuerpo original. Se prueba sobre la memoria congelada, no sobre la mejor respuesta del modelo. Los contratos de salida podrían diferir incluso en un mismo módulo. No se promueve ninguna solución automáticamente.
