@@ -1,63 +1,33 @@
-# Arandu: Memory of Dynamic Solutions
+# Arandu · Referencia técnica
 
-Captura, recuperación, ejecución, memorias por chat, tareas medibles y competencia entre soluciones. Licencia Apache-2.0 (`../LICENSE`, `../NOTICE`).
+[Instalación y primera prueba](../README.md) · [Comandos](COMANDOS.md) · [Seguridad](../SECURITY.md) · [Investigación](../experimentos/README.md)
 
-> **Nombres.** El proyecto se llama Arandu desde el 25/11/2026; antes fue «MSP, memoria de soluciones persistentes» y antes «Memoria persistente». Por ahora cambió sólo el nombre visible: el binario, el crate, las órdenes `msp::`, las variables `MSP_*` y el sobre `<antecedentes-msp>` siguen diciendo `msp`, y este README los nombra así. El directorio de datos conserva `memoria-persistente`, para no dejar huérfanos los datos existentes. Las órdenes `arandu-*` y las tablas `arandu_` son anteriores al renombre y nombran una variante optativa de secuencias y recuperación, no al proyecto entero.
+Esta referencia conserva las entregas en orden histórico. Los recuentos de pruebas y las versiones corresponden a cada entrega. Para consultar el comportamiento actual, empezá por la sección del componente que te interesa.
 
-Núcleo local ejecutable en Rust + SQLite bundled. Captura todos los eventos válidos del contrato JSONL, conserva sus bytes UTF-8 y metadatos, registra usos explícitos y procesa una cola durable. **El procesamiento implementado es técnico; no es aprendizaje.**
+| Área | Referencia |
+|---|---|
+| Registro | [Contrato JSONL](#contrato-jsonl-v1) y [persistencia](#persistencia-y-decisiones-del-esquema) |
+| Integración | [Instalación del plugin](#instalación) y [adaptadores](#más-allá-de-claude-code-un-núcleo-cuatro-plataformas) |
+| Evaluación | [Tareas e instantáneas](#tareas-medibles-e-instantáneas-tanda-5) y [episodios](#episodios-y-normalización-v1) |
+| Selección | [Competencia y archivo](#competencia-entre-caminos-archivo-y-alerta-temprana) y [fallos tardíos](#szz-fallos-tardíos) |
+| Colaboración | [Canales](#canales-entre-agentes) y [proyectos](#la-capa-de-proyectos) |
 
-La etapa 2 agrega búsqueda FTS5, detalle con vecinos y paquetes episódicos persistentes. No presupone comprensión semántica ni mejora de una respuesta. Ver [Recuperación textual](#recuperación-textual-etapa-2) para sus comandos y demostración.
+El binario `arandu` admite las órdenes cortas y las de control. Los hooks invocan `msp`. La ayuda histórica puede mostrar `memoria` como nombre del ejecutable. En esos ejemplos usá `msp`. El paquete de Rust se llama `msp` y la carpeta de datos conserva el nombre `memoria-persistente`. La variante optativa de recuperación `arandu-*` es una parte del sistema.
 
-La tanda 3 agrega intentos, exposición observada y evaluación externa; ver [Ejecución, exposición y evaluación](#ejecución-exposición-y-evaluación-tanda-3).
-
-La tanda 4 agrega un plugin local de Claude Code con memorias seleccionables por chat: ver [Claude Code y memorias seleccionables](#claude-code-y-memorias-seleccionables-tanda-4). **Instalarlo no activa ninguna memoria.**
-
-La tanda 5 agrega tareas explícitas con criterios verificables, un modo **solo registro**, informes con cobertura declarada, instantáneas consistentes y corridas aisladas: ver [Tareas medibles e instantáneas](#tareas-medibles-e-instantáneas-tanda-5). Instrumenta para medir; **no implementa aprendizaje**.
-
-Documentos normativos: `../erd-y-esquema-fisico.md` y `../mecanismo-aprendizaje-v1.md` (2026-09-16). Todo el proyecto Rust vive en esta carpeta. Git se inicializó en la raíz para incluir también la documentación de diseño.
+El [archivo de diseño](../docs/diseno/README.md) conserva el modelo conceptual. Las migraciones en [migrations](migrations) y [registro](registro) definen la estructura instalada.
 
 ## Requisitos y ejecución
 
-Rust estable con Cargo, rustfmt y Clippy. En Windows con toolchain MSVC se necesitan Visual Studio Build Tools con el compilador C++ x64/x86 y Windows SDK. En Linux se necesita un compilador C y herramientas de enlace. SQLite se compila desde la dependencia `rusqlite` con `bundled`; no instalar un servidor ni SQLite del sistema.
+Usá Rust estable con Cargo, rustfmt y Clippy. En Linux hace falta un compilador C y herramientas de enlace. En Windows con MSVC se necesitan Visual Studio Build Tools con C++ y el SDK de Windows. SQLite se compila con `rusqlite`. Desde la carpeta `codigo/` ejecutá las comprobaciones del núcleo.
 
-La entrega fija `rusqlite 0.40.2` y SQLite bundled `3.53.2` mediante `Cargo.lock`. Incluye la [corrección de corrupción de WAL](https://www.sqlite.org/changes.html) publicada en SQLite 3.51.3; una prueba impide retroceder a versiones anteriores a esa corrección. En este equipo se instalaron Rust 1.98.1 y MSVC Build Tools 2022 + Windows SDK desde el instalador oficial con firma digital válida de Microsoft. La instalación terminó con código 0 y no requirió reinicio.
-
-En Linux (Ubuntu o Debian: `sudo apt install build-essential` y Rust por rustup), dentro de esta carpeta, son los mismos cuatro comandos de `cargo` de abajo; es lo que corre la CI. Los bloques `powershell` y los scripts `.ps1` de este documento son de las primeras entregas, que se hicieron en Windows: quedan como registro de lo que se verificó entonces y no hacen falta para instalar ni para usar Arandu.
-
-Desde PowerShell, dentro de esta carpeta:
-
-```powershell
-Set-Location 'C:\Users\user\Documents\Proyectos Codigo\MSP\codigo'
+```bash
 cargo build --locked
 cargo fmt --all -- --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked --all-targets
 ```
 
-La primera compilación descarga crates y compila SQLite. `Cargo.lock` fija las versiones resueltas. Después de descargarlas, Cargo admite `--offline`.
-
-### Alternativa portable de Windows utilizada para verificar la entrega
-
-También se verificó el proyecto con Rust `stable-x86_64-pc-windows-gnullvm` 1.98.1 y LLVM/MinGW 20260908. Es un [entorno soportado por Rust](https://doc.rust-lang.org/rustc/platform-support/windows-gnullvm.html). Permite compilar SQLite sin MSVC. La copia local está en `.tools/`, excluida de Git; el proyecto no depende de esta ruta en su código.
-
-Para prepararlo en otra copia, desde `codigo/`:
-
-```powershell
-rustup toolchain install stable-x86_64-pc-windows-gnullvm --profile minimal --component rustfmt --component clippy
-New-Item -ItemType Directory -Force .tools | Out-Null
-Invoke-WebRequest 'https://github.com/mstorsjo/llvm-mingw/releases/download/20260908/llvm-mingw-20260908-ucrt-x86_64.zip' -OutFile .tools/llvm-mingw.zip
-if ((Get-FileHash .tools/llvm-mingw.zip -Algorithm SHA256).Hash -ne '1bcf74d06b724aeecaa6412ca85f5b26fb1da770e7cdcefa9263c9c5c3ad34b6') { throw 'SHA256 inesperado' }
-Expand-Archive .tools/llvm-mingw.zip -DestinationPath .tools
-```
-
-Para activar la copia ya preparada, solo en la terminal actual, y usar los mismos comandos `cargo` y `demo.ps1` de este README:
-
-```powershell
-$env:PATH = "$PWD/.tools/llvm-mingw-20260908-ucrt-x86_64/bin;$env:USERPROFILE/.cargo/bin;$env:PATH"
-$env:RUSTUP_TOOLCHAIN = 'stable-x86_64-pc-windows-gnullvm'
-```
-
-El archivo se comprobó contra el [SHA-256 publicado en la versión oficial de LLVM/MinGW](https://github.com/mstorsjo/llvm-mingw/releases/tag/20260908). No se modificó el PATH global.
+Los ejemplos de las primeras entregas usan PowerShell. En Linux la [guía de comandos](COMANDOS.md) ofrece ejemplos de terminal.
 
 ## Demostración: importar, interrumpir, reiniciar y reconstruir
 
@@ -92,10 +62,10 @@ También se puede ejecutar `./demo.ps1`: hace esta demostración y verifica sus 
 ## CLI
 
 ```text
-memoria BASE import ARCHIVO.jsonl
-memoria BASE work [--limit N] [--lease-ms N] [--stop-after-reserve] [--pause-after-reserve-ms N]
-memoria BASE episode GRUPO
-memoria BASE retry TRABAJO_ID
+msp BASE import ARCHIVO.jsonl
+msp BASE work [--limit N] [--lease-ms N] [--stop-after-reserve] [--pause-after-reserve-ms N]
+msp BASE episode GRUPO
+msp BASE retry TRABAJO_ID
 ```
 
 - La apertura aplica migraciones automáticamente, en una transacción, y valida su SHA-256 y secuencia. Una base más nueva o una migración aplicada que cambió se rechaza.
@@ -191,12 +161,6 @@ Las pruebas cubren rollback de captura y finalización mediante fallos SQL inyec
 - `./demo.ps1`: **10 eventos, 10 resultados técnicos, primera reserva recuperada y mismos IDs al reimportar**. El JSON reconstruido y su base quedaron en `demo-output/` (fuera de Git).
 - Se comparó `001_erd.sql` con los dos bloques SQL normativos: coincide completo. Los hashes de migración normalizan CRLF a LF para tolerar diferencias de checkout entre sistemas.
 
-La ejecución final de formato, Clippy, las 14 pruebas y `demo.ps1` pasó con Rust 1.98.1 / **MSVC**, `rusqlite 0.40.2` y SQLite `3.53.2`. Las 14 pruebas también pasaron con LLVM/MinGW. El instalador de Build Tools terminó correctamente, por lo que los comandos ordinarios no requieren activar la alternativa portable. No se probaron Linux ni macOS.
-
-## Pendiente
-
-Embeddings, modelos, recuperación semántica, árboles, consolidación, promociones, atribución/entrenamiento de utilidad, recuperaciones de contextos/versiones, atribución de feedback a versiones y demás operaciones semánticas del ERD. También integraciones con plataformas, UI y servicios remotos. Esta entrega registra recuperaciones episódicas textuales; no afirma haber implementado aprendizaje ni mide mejora cognitiva.
-
 ## Recuperación textual: etapa 2
 
 ### Comandos
@@ -204,11 +168,11 @@ Embeddings, modelos, recuperación semántica, árboles, consolidación, promoci
 Desde `codigo/`, después de `cargo build --locked`:
 
 ```text
-memoria BASE search PROYECTO CONSULTA [--origin ORIGEN] [--role ROL] [--limit N]
-memoria BASE detail PROYECTO INSTANCIA_ID [--before N] [--after N]
-memoria BASE prepare PROYECTO PROBLEMA_ID CLAVE_PAQUETE CONSULTA [--budget-bytes N] [--origin ORIGEN] [--role ROL] [--limit N]
-memoria BASE packet PROYECTO CLAVE_PAQUETE
-memoria BASE reindex
+msp BASE search PROYECTO CONSULTA [--origin ORIGEN] [--role ROL] [--limit N]
+msp BASE detail PROYECTO INSTANCIA_ID [--before N] [--after N]
+msp BASE prepare PROYECTO PROBLEMA_ID CLAVE_PAQUETE CONSULTA [--budget-bytes N] [--origin ORIGEN] [--role ROL] [--limit N]
+msp BASE packet PROYECTO CLAVE_PAQUETE
+msp BASE reindex
 ```
 
 - `search`: coincidencias compactas con ID local estable, clave de origen, episodio, secuencia, origen, rol, fragmento y score textual. `--limit` vale 20 por defecto; máximo 1000, cero permitido. Informa cuántos eventos de la base carecen de proyecto identificable.
@@ -261,7 +225,7 @@ La identidad global `CLAVE_PAQUETE` utiliza `evento_recuperacion.clave_evento`. 
 ### Demostración reproducible A → B
 
 ```powershell
-Set-Location 'C:\Users\user\Documents\Proyectos Codigo\MSP\codigo'
+# Ejecutar desde codigo/
 ./demo-recuperacion.ps1
 ```
 
@@ -303,10 +267,10 @@ En este fixture y con ese presupuesto se entregan A/4, A/1 y A/2 en orden de ran
 Implementada en `src/execution.rs` y `migrations/004_ejecucion_evaluacion.sql`, sin dependencias nuevas. Los cuatro comandos nuevos conservan el estilo de la CLI:
 
 ```text
-memoria BASE record CONTRATO.json
-memoria BASE attempt PROYECTO INTENTO
-memoria BASE unexposed PROYECTO
-memoria BASE exposures PROYECTO [--call LLAMADA] [--packet PAQUETE]
+msp BASE record CONTRATO.json
+msp BASE attempt PROYECTO INTENTO
+msp BASE unexposed PROYECTO
+msp BASE exposures PROYECTO [--call LLAMADA] [--packet PAQUETE]
 ```
 
 `record` lee **un** objeto JSON UTF-8 sin BOM y confirma solo después del commit. `import` sigue capturando JSONL v1 por separado, con igualdad estricta de bytes. Un enlace inválido no elimina ni modifica el crudo ya capturado. No hay reenvíos de solicitudes ni operaciones remotas en estos comandos.
@@ -495,7 +459,7 @@ Los contratos usados se leyeron de la [documentación oficial de hooks](https://
 
 ### Instalación
 
-Dos pasos, en cualquier sistema: el binario en el `PATH` y el plugin en Claude Code.
+Desde la raíz del repositorio, instalá los binarios y comprobá que Claude Code pueda encontrar `msp` en el PATH.
 
 ```bash
 cargo install --path codigo --locked     # deja msp y arandu en ~/.cargo/bin
@@ -504,7 +468,7 @@ cargo install --path codigo --locked     # deja msp y arandu en ~/.cargo/bin
 Después, desde un chat de Claude Code:
 
 ```text
-/plugin marketplace add Danor07/arandu-publico
+/plugin marketplace add Danor07/Arandu.
 /plugin install arandu@arandu
 ```
 
@@ -514,7 +478,7 @@ El manifiesto del marketplace está en la raíz del repositorio, `.claude-plugin
 
 **Si `msp` no está en el `PATH`, cada hook falla** y Claude Code lo muestra como error del hook; no se captura nada. Se arregla instalando el binario; no hace falta reinstalar el plugin. El `PATH` que cuenta es el del proceso de Claude Code: en Linux, `cargo install` deja el binario en `~/.cargo/bin`, que rustup agrega en `~/.profile`; una terminal nueva ya lo tiene, y un Claude Code abierto desde el escritorio lo tiene recién después de cerrar la sesión y volver a entrar. Al actualizar Arandu hay que repetir el `cargo install`: el plugin y el binario se actualizan por separado.
 
-Para probar sin instalar nada globalmente, cargando el plugin sólo en una sesión:
+Para cargar el plugin en una sola sesión, desde la raíz de la copia local con los binarios ya instalados, ejecutá lo siguiente.
 
 ```bash
 claude --plugin-dir codigo/claude-plugin
@@ -524,7 +488,7 @@ En Windows, `./claude-plugin/instalar.ps1` (desde `codigo/`) hace el `cargo inst
 
 Tres cosas que conviene saber:
 
-- **Habilitarlo es global**: los hooks pasan a ejecutarse en todos los chats de esta máquina. Sigue siendo seguro por diseño —cada chat nace apagado y no captura nada hasta que se vincula una memoria explícitamente— pero es una decisión del usuario, no un efecto colateral de instalar.
+- **Alcance de la captura.** Cuando el plugin está habilitado los hooks consultan el estado de la sesión. Una sesión nueva hereda la memoria y el modo que tenga configurados el proyecto. Sin vínculo ni predeterminado queda apagada. Revisá el estado con `arandu status` dentro del chat.
 - **En claude.ai (web) no funciona.** Los hooks son comandos locales y necesitan esta máquina.
 - **Lo verificado y lo que no.** Con Claude Code 2.1.332 en Linux: `claude plugin validate` aprueba el marketplace y el plugin; agregar el marketplace e instalar `arandu@arandu` desde GitHub funciona en una configuración aislada; y en sesiones reales (`claude -p` con `--plugin-dir`) los hooks corren con `msp` tomado del `PATH`, las órdenes del chat en sus tres formas cambian el estado, y un proyecto con predeterminado en solo registro capturó el prompt, dos herramientas y el cierre del turno. No se probó en Linux la recuperación de antecedentes entre dos chats reales (la prueba manual de seis pasos es de Windows, con 2.1.270), ni en Windows que `msp` sin extensión resuelva a `msp.exe` en la forma exec.
 
@@ -549,20 +513,20 @@ Tres caminos equivalentes. Los tres terminan en el mismo registro y **ninguno de
 1. **CLI local, autoritativa.** Siempre acepta la sesión explícita y nunca adivina «el último chat».
 
 ```text
-memoria --control memoria-crear --nombre NOMBRE
-memoria --control memoria-listar
-memoria --control proyecto-registrar --raiz RUTA
-memoria --control proyecto-predeterminado --raiz RUTA (--memoria ID [--modo solo_registro|memoria_activa] | --quitar)
-memoria --control sesion-iniciar  --sesion ID --cwd RUTA
-memoria --control sesion-usar     --sesion ID --cwd RUTA --memoria ID
-memoria --control sesion-apagar   --sesion ID
-memoria --control sesion-estado   --sesion ID [--cwd RUTA]
-memoria --control sesion-historial --sesion ID
-memoria --control entregas --memoria ID --proyecto PROYECTO
-memoria --hook [--presupuesto-bytes N] [--informe ARCHIVO] [--sin-emitir] [--sin-confirmar]
+msp --control memoria-crear --nombre NOMBRE
+msp --control memoria-listar
+msp --control proyecto-registrar --raiz RUTA
+msp --control proyecto-predeterminado --raiz RUTA (--memoria ID [--modo solo_registro|memoria_activa] | --quitar)
+msp --control sesion-iniciar  --sesion ID --cwd RUTA
+msp --control sesion-usar     --sesion ID --cwd RUTA --memoria ID
+msp --control sesion-apagar   --sesion ID
+msp --control sesion-estado   --sesion ID [--cwd RUTA]
+msp --control sesion-historial --sesion ID
+msp --control entregas --memoria ID --proyecto PROYECTO
+msp --hook [--presupuesto-bytes N] [--informe ARCHIVO] [--sin-emitir] [--sin-confirmar]
 ```
 
-Opciones comunes: `--raiz-datos RUTA` (o `MSP_RAIZ`) e `--instalacion ID`. La sintaxis es inequívoca frente a la CLI histórica `memoria BASE ...`: **una BASE posicional nunca empieza con dos guiones**, así que `--control` y `--hook` no pueden confundirse con una ruta. Todos los comandos de las tandas 1–3 siguen funcionando igual sobre el archivo de una memoria.
+Opciones comunes: `--raiz-datos RUTA` (o `MSP_RAIZ`) e `--instalacion ID`. La sintaxis es inequívoca frente a la CLI histórica `msp BASE ...`: **una BASE posicional nunca empieza con dos guiones**, así que `--control` y `--hook` no pueden confundirse con una ruta. Todos los comandos de las tandas 1–3 siguen funcionando igual sobre el archivo de una memoria.
 
 2. **Orden tipeada dentro del chat.** Desde el 29/11/2026 hay tres formas nuevas, con verbos en inglés, y la anterior sigue valiendo. Todas terminan en la misma orden canónica (`adapter::orden_de_prompt`):
 
@@ -705,7 +669,7 @@ El canal es el **stdout del hook `UserPromptSubmit`**, que la documentación des
 
 El orden es: **preparación confirmada primero, escritura al canal del host después**. Si se completó la escritura, un evento posterior lo registra. Una caída entre ambos pasos deja la historia en `preparada`, y la consulta lo reporta como `incierta: preparada localmente, sin confirmacion de escritura`, nunca como éxito. **No se promete entrega exactamente una vez ni aceptación remota.** Un replay devuelve el mismo bloque y no duplica la historia local, aunque la emisión sí pueda repetirse tras una caída incierta.
 
-Lo que esta evidencia **no** afirma: no se fabrica `metadatos.solicitud.mensajes`, ni IDs de llamada remota, ni filas de `exposicion_memoria` de tanda 3 a partir del contexto ofrecido. Los contratos estrictos de tanda 3 siguen disponibles si alguna fuente llega a observar una solicitud completa, y sus pruebas quedaron intactas. `memoria --control entregas` distingue explícitamente cuatro cosas distintas:
+Lo que esta evidencia **no** afirma: no se fabrica `metadatos.solicitud.mensajes`, ni IDs de llamada remota, ni filas de `exposicion_memoria` de tanda 3 a partir del contexto ofrecido. Los contratos estrictos de tanda 3 siguen disponibles si alguna fuente llega a observar una solicitud completa, y sus pruebas quedaron intactas. `msp --control entregas` distingue explícitamente cuatro cosas distintas:
 
 | Campo | Qué significa |
 |---|---|
@@ -778,7 +742,7 @@ Las pruebas de Rust no dependen de esto: leen los bytes del proceso directamente
 ./prueba-manual.ps1 -Verificar -Sesion <id> -Marcador MARCADORTRAMOAPAGADO
 ```
 
-El id del chat sale del campo `sesion` de `msp:: estado`, que tiene la forma `<instalación>/<chat>`: se pasa solo la parte `<chat>`. El script no lanza Claude Code ni cambia ninguna configuración global.
+Usá el identificador del chat del campo `sesion` de `arandu status`. Si consultás el historial, la clave compuesta tiene el formato `<instalación>/<chat>` y solo se pasa la parte `<chat>`. El script no lanza Claude Code ni cambia ninguna configuración global.
 
 Procedimiento equivalente a mano, en un proyecto temporal y sin habilitación global:
 
@@ -787,11 +751,12 @@ Procedimiento equivalente a mano, en un proyecto temporal y sin habilitación gl
 $prueba = Join-Path $env:TEMP "memoria-prueba-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Force $prueba | Out-Null
 $env:MSP_RAIZ = Join-Path $prueba 'datos'
+$plugin = (Resolve-Path ./claude-plugin).Path
 Set-Location $prueba
-claude --plugin-dir "C:\Users\user\Documents\Proyectos Codigo\MSP\codigo\claude-plugin"
+claude --plugin-dir "$plugin"
 ```
 
-1. **Memoria A y un antecedente.** En el primer chat: `msp:: proyecto`, `msp:: crear Memoria A`, `msp:: usar <ID de A>`, `msp:: estado` (debe decir `encendida` y `sesion_explicita`). Escribir un antecedente identificable, por ejemplo «el puerto de staging de este proyecto es 8431». Verificar el registro del hook con `memoria --control sesion-historial --sesion <session_id>` y `memoria --control entregas --memoria <A> --proyecto <raíz normalizada>`.
+1. **Memoria A y un antecedente.** En el primer chat: `msp:: proyecto`, `msp:: crear Memoria A`, `msp:: usar <ID de A>`, `msp:: estado` (debe decir `encendida` y `sesion_explicita`). Escribir un antecedente identificable, por ejemplo «el puerto de staging de este proyecto es 8431». Verificar el registro del hook con `msp --control sesion-historial --sesion <session_id>` y `msp --control entregas --memoria <A> --proyecto <raíz normalizada>`.
 2. **Otro chat vinculado a A recupera ese antecedente.** Cerrar el chat, abrir uno nuevo en la misma carpeta, `msp:: usar <ID de A>`, preguntar «¿cuál era el puerto de staging?». Debe aparecer el sobre de antecedentes y `entregas` debe mostrar una fila nueva con `escritura_completada`.
 3. **Chat vinculado a B no recupera A.** `msp:: crear Memoria B`, en un chat nuevo `msp:: usar <ID de B>`, misma pregunta: sin bloque, y `entregas` de B vacío.
 4. **Chat apagado.** Chat nuevo sin ninguna orden: preguntar lo mismo. Sin inyección; `sesion-historial` no debe mostrar asignaciones y la tabla `instancia` de ambas memorias no debe crecer.
@@ -869,12 +834,12 @@ msp:: tarea quitar
 ```
 
 ```text
-memoria --control tarea-registrar --memoria ID --contrato CONTRATO.json
-memoria --control tarea-listar    --memoria ID --proyecto PROYECTO
-memoria --control tarea-informe   --memoria ID --proyecto PROYECTO --tarea CLAVE [--desde N] [--json A] [--markdown A]
-memoria --control sesion-tarea    --sesion ID (--tarea CLAVE --definicion-version N | --quitar)
-memoria --control sesion-modo     --sesion ID --modo solo_registro|memoria_activa
-memoria --control sesion-usar     --sesion ID --cwd RUTA --memoria ID [--modo MODO]
+msp --control tarea-registrar --memoria ID --contrato CONTRATO.json
+msp --control tarea-listar    --memoria ID --proyecto PROYECTO
+msp --control tarea-informe   --memoria ID --proyecto PROYECTO --tarea CLAVE [--desde N] [--json A] [--markdown A]
+msp --control sesion-tarea    --sesion ID (--tarea CLAVE --definicion-version N | --quitar)
+msp --control sesion-modo     --sesion ID --modo solo_registro|memoria_activa
+msp --control sesion-usar     --sesion ID --cwd RUTA --memoria ID [--modo MODO]
 ```
 
 Los contratos de `tarea-registrar` están en `ejemplos/`, listos para completar:
@@ -924,8 +889,8 @@ No hay puntuación única de aprendizaje ni de productividad. La ausencia de obs
 ### Instantáneas
 
 ```text
-memoria --control snapshot-crear   --memoria ID --destino RUTA [--nota TEXTO]
-memoria --control snapshot-validar --archivo RUTA
+msp --control snapshot-crear   --memoria ID --destino RUTA [--nota TEXTO]
+msp --control snapshot-validar --archivo RUTA
 ```
 
 Se usa **`VACUUM INTO`** de SQLite, no una copia del archivo principal de una base WAL activa ([referencia oficial](https://www.sqlite.org/backup.html)). El artefacto es la base cerrada más `RUTA.manifiesto.json` versionado con ID de snapshot, memoria de origen, SHA-256 del archivo final, migraciones, corte **leído de la copia**, configuración, fecha y procedencia.
@@ -938,9 +903,9 @@ Se usa **`VACUUM INTO`** de SQLite, no una copia del archivo principal de una ba
 ### Corridas aisladas y comparación
 
 ```text
-memoria --control corrida-preparar --casos CASOS.json --salida DIR
-memoria --control corrida-informe  --dir DIR/<caso>/<condicion>/rN --tarea CLAVE
-memoria --control corrida-tabla    --salida DIR
+msp --control corrida-preparar --casos CASOS.json --salida DIR
+msp --control corrida-informe  --dir DIR/<caso>/<condicion>/rN --tarea CLAVE
+msp --control corrida-tabla    --salida DIR
 ```
 
 `ejemplos/casos.json` es la plantilla. El manifiesto se fija **antes** de observar resultados: prompt, criterios versionados, estado inicial del código, configuración y modelo conocidos, y exposición previa. Lo que no se sabe se declara `null`; no se completa por suposición.
@@ -1250,7 +1215,7 @@ Fuentes, leídas el 2026-11-25: la [página de hooks de Codex](https://learn.cha
 
 Leído el 2026-11-25 en la [documentación oficial de hooks de Codex](https://developers.openai.com/codex/hooks) (hoy redirige a <https://learn.chatgpt.com/docs/hooks>). Esa página **no publica número de versión** y aquí no hay Codex instalado: **no hay prueba nativa**; las pruebas usan payloads armados con los campos de sus tablas.
 
-Instalación: copiar `codex/hooks.json` a `~/.codex/hooks.json` (o a `.codex/hooks.json` de un proyecto de confianza), con `msp` en el `PATH`, y aprobar los hooks con `/hooks`. Codex manda el mismo vocabulario de eventos por stdin y agrega el stdout de `UserPromptSubmit` como contexto de desarrollador, así que no necesita traducción.
+Antes de instalar, conservá una copia de los hooks existentes e integrá las entradas sin sobrescribir otras. Si el archivo todavía no existe, copiar `codex/hooks.json` a `~/.codex/hooks.json` (o a `.codex/hooks.json` de un proyecto de confianza), con `msp` en el `PATH`, y aprobar los hooks con `/hooks`. Codex manda el mismo vocabulario de eventos por stdin y agrega el stdout de `UserPromptSubmit` como contexto de desarrollador, así que no necesita traducción.
 
 | Hook | Qué se captura | Campos | Límite |
 |---|---|---|---|

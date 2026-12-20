@@ -1,107 +1,78 @@
-# Arandu: Memory of Dynamic Solutions
+# Arandu
 
-Una memoria local para agentes de programación. Registra lo que el agente hace, reconoce qué secuencias de pasos llegaron a un resultado comprobado y, la próxima vez que aparece el mismo objetivo, le ofrece la que sigue funcionando.
+Arandu es una memoria local para agentes de programación. Guarda la actividad de cada sesión en SQLite y permite consultar qué pasos funcionaron, cuáles fallaron y qué evidencia sostiene la solución vigente para un objetivo.
 
-*Arandu* es «sabiduría» en guaraní: el conocimiento que viene de la experiencia.
+**Estado experimental.** El programa registra y recupera antecedentes. La decisión automática de reutilizar código, verificarlo o pedir una solución nueva sigue en el [laboratorio](experimentos/README.md).
 
-> **Estado: experimental.** Funciona y tiene más de 300 pruebas, pero todavía no se usó de forma sostenida en proyectos reales. Las reglas que deciden qué solución se ofrece están medidas sólo con datos sintéticos. No lo uses donde un antecedente equivocado tenga consecuencias.
+[Comandos](codigo/COMANDOS.md) · [Referencia técnica](codigo/README.md) · [Seguridad](SECURITY.md) · [Hoja de ruta](HOJA-DE-RUTA.md)
 
-## Qué hace
+## Instalar en Linux
 
-- **Captura sin filtrar.** Guarda en SQLite, en tu máquina, los eventos que el host expone: prompts, llamadas a herramientas, resultados. Nada sale a la red.
-- **Episodios.** Cada objetivo con su secuencia de pasos y su resultado (pasó o falló) es un episodio. De la secuencia queda la versión mínima que llegó al resultado.
-- **Solución vigente.** Entre las secuencias que resolvieron un mismo tipo de objetivo, compiten por éxitos y fallos recientes. La que pierde se archiva; nunca se borra.
-- **Fallos tardíos.** Si un arreglo posterior señala, con `git blame`, al commit que hizo un episodio, podés confirmarlo y eso le resta evidencia.
-- **Varios hosts.** Claude Code está probado. Codex, OpenCode y modelos locales tienen adaptador, sin probar contra el host real.
-- **Colaboración entre agentes.** Canales de mensajes, proyectos con varias carpetas y roles con procedimiento escrito.
-
-Cada chat nace **apagado**: instalar Arandu no captura nada hasta que vos vinculás una memoria.
-
-## Inicio rápido
-
-Se desarrolla y se prueba en Linux (la CI corre en Ubuntu). Hace falta Rust estable y un compilador de C: SQLite se compila con el proyecto, no hay que instalar nada más.
+Necesitás Git, Rust estable con Cargo y un compilador C. SQLite se compila con el proyecto. En Ubuntu podés instalar las herramientas de compilación con `sudo apt install build-essential git`. El [instalador de Rust](https://rustup.rs/) incluye Cargo.
 
 ```bash
-sudo apt install build-essential git curl          # Ubuntu o Debian
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-. "$HOME/.cargo/env"
-
-git clone https://github.com/Danor07/arandu-publico
-cd arandu-publico
-cargo install --path codigo --locked               # deja arandu y msp en ~/.cargo/bin
-arandu                                             # lista las órdenes
+git clone https://github.com/Danor07/Arandu..git arandu
+cd arandu
+cargo install --path codigo --locked
+arandu
+command -v msp
 ```
 
-Son dos binarios del mismo programa: `arandu`, que acepta las órdenes cortas, y `msp`, el nombre anterior, que usan los hooks. Si `arandu` no aparece, `~/.cargo/bin` no está en el `PATH`: abrí una terminal nueva o repetí `. "$HOME/.cargo/env"`.
+El nombre del repositorio termina en punto. Por eso aparecen dos puntos antes de `git` en la URL. Se instalan dos binarios. `arandu` ofrece los comandos cortos y los hooks invocan `msp`. Ambos deben estar en el PATH del proceso que los usa.
 
-Los scripts `.ps1` de `codigo/` son demostraciones de las primeras entregas, escritas para PowerShell en Windows. No hacen falta para instalar ni para usar Arandu; en Linux lo mismo se comprueba con `cargo test --locked --all-targets` desde `codigo/`.
+## Probar con una memoria aislada
 
-## Órdenes cortas
-
-Como git: un verbo, y el proyecto y la memoria salen de la carpeta donde estás.
+Abrí una terminal de prueba. Estos pasos usan dos carpetas temporales, una para los datos y otra para el proyecto. La sesión de ejemplo permite comprobar la configuración sin abrir un agente.
 
 ```bash
-cd mi-proyecto
-arandu init                  # registra esta carpeta como proyecto
-arandu new mi-memoria        # crea una memoria y muestra su ID
-arandu use ID --record       # la deja como predeterminada del proyecto, en solo registro
-arandu best "compilar el módulo"   # la solución vigente para ese objetivo
-arandu goals                 # todos los tipos de objetivo del proyecto
-arandu blame                 # rastrea el último commit como arreglo de un error
-arandu say "Guion listo" -s mi-chat   # deja un mensaje en el canal del proyecto
-arandu inbox -s otro-chat             # lee lo pendiente
+export MSP_RAIZ="$(mktemp -d)"
+cd "$(mktemp -d)"
+arandu init
+arandu new ejemplo
 ```
 
-`arandu` sin argumentos lista todas, y [`codigo/COMANDOS.md`](codigo/COMANDOS.md) las recorre con ejemplos. Las que hablan de un chat necesitan saber cuál: `-s SESION` o la variable `ARANDU_SESSION`.
+Copiá el valor de `memoria_id` de la última respuesta y reemplazá `ID` en la primera línea.
 
-## Instalarlo en Claude Code
-
-Con el binario ya en el `PATH` (el `cargo install` de arriba; `which msp` tiene que responder), desde un chat:
-
-```text
-/plugin marketplace add Danor07/arandu-publico
-/plugin install arandu@arandu
+```bash
+arandu use ID --record
+arandu start -s demo
+arandu status -s demo
 ```
 
-Abrí una sesión nueva para que cargue. Instalar no activa nada: cada chat nace apagado. Si ya lo tenías instalado, actualizá las dos partes: `cargo install --path codigo --locked`, y en el chat `/plugin marketplace update arandu` seguido de `/plugin update arandu@arandu`.
+El campo `modo` debe decir `solo_registro`. El agente necesita un adaptador para enviar eventos. Cerrá la terminal de prueba al terminar para dejar de usar esa raíz temporal. Las carpetas permanecen en disco hasta su limpieza.
 
-Claude Code tiene que arrancar con `~/.cargo/bin` en su `PATH`: los hooks llaman a `msp` por su nombre. Lanzado desde una terminal donde `which msp` responde, funciona. Si lo abrís desde otro lado y los hooks dan error, cerrá la sesión del escritorio y volvé a entrar (rustup agrega la ruta en `~/.profile`).
+## Elegir qué se registra
 
-Dentro del chat, las órdenes son las mismas palabras, y sólo valen si las tipeás vos:
+| Modo | Guarda nuevos eventos del chat | Ofrece antecedentes |
+|---|---|---|
+| Apagada | No | No |
+| Solo registro | Sí | No |
+| Memoria activa | Sí | Sí |
 
-```text
-arandu new mi-memoria       crea una memoria y muestra su ID
-arandu init                 registra la carpeta actual como proyecto
-arandu record ID            enciende en «solo registro»: captura, no ofrece nada
-arandu use ID               enciende la memoria activa: captura y ofrece antecedentes
-arandu status
-arandu off
-arandu help                 la lista completa
-```
+**Una sesión nueva hereda el modo predeterminado del proyecto si existe.** Sin predeterminado ni vínculo explícito empieza apagada. Cambiar el predeterminado deja intactas las sesiones existentes. En la terminal, desde la raíz registrada, podés quitarlo con `arandu --control proyecto-predeterminado --raiz . --quitar`.
 
-El mensaje tiene que ser la orden y nada más: «arandu use me parece bien» es conversación, no una orden. También están como comandos con barra (`/arandu:use ID`, con autocompletado) y con prefijo (`arandu:: use ID`, o el anterior `msp:: usar ID`).
+Los mensajes y resultados de herramientas pueden contener información sensible. Las bases se guardan sin cifrado propio. Revisá [qué puede salir del equipo a través del agente](SECURITY.md) antes de activar una memoria en un proyecto real.
 
-Empezá por `record`: junta datos sin cambiar lo que hace el agente.
+## Usar con Claude Code
 
-## Documentación
+Con `msp` en el PATH, desde la raíz de la copia descargada podés cargar el plugin solo para esa sesión con `claude --plugin-dir "$PWD/codigo/claude-plugin"`. Para instalarlo desde el catálogo consultá la [guía de integración](codigo/README.md#instalación).
 
-| Documento | Para qué |
+En el chat, enviá cada orden por separado. Usá el ID de una memoria disponible en ese entorno.
+
+| Orden en el chat | Efecto |
 |---|---|
-| [`codigo/COMANDOS.md`](codigo/COMANDOS.md) | Todos los comandos cortos, con ejemplos. |
-| [`codigo/README.md`](codigo/README.md) | Referencia técnica completa: contrato de eventos, esquema, reglas y sus límites. Es largo y está ordenado por entrega. |
-| [`HOJA-DE-RUTA.md`](HOJA-DE-RUTA.md) | Qué está hecho, qué falta y qué queda por decidir. |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Cómo proponer cambios y qué pruebas se piden. |
-| [`SECURITY.md`](SECURITY.md) | Qué protege, qué no, y cómo avisar de un problema. |
-| `erd-y-esquema-fisico.md`, `mecanismo-aprendizaje-v1.md` | Diseño normativo del esquema y del mecanismo. |
-| Los demás `.md` de la raíz | Antecedentes de investigación; no rigen la implementación. |
+| `arandu status` | Consulta el modo y la memoria de este chat. |
+| `arandu memories` | Lista las memorias disponibles. |
+| `arandu record ID` | Registra el chat sin ofrecer antecedentes. |
+| `arandu use ID` | Activa el registro y la recuperación en este chat. |
+| `arandu off` | Detiene la captura y recuperación futuras en este chat. |
 
-## Lo que todavía no es cierto
+En la **terminal**, `arandu use ID` cambia el predeterminado del proyecto. En el **chat** afecta a la sesión actual. Apagar la captura conserva los registros anteriores y el contexto ya recibido.
 
-- **No está demostrado que mejore los resultados.** Falta la comparación con uso real entre memoria encendida y apagada.
-- **«Mismo objetivo» es «mismas palabras».** No hay comprensión semántica, y esa regla no se evalúa.
-- **La CLI no autentica a quien la invoca.** Cualquier proceso local con acceso a la carpeta de datos puede actuar como otro chat.
-- **La memoria puede reforzarse a sí misma:** ofrece una solución, se la sigue, y eso cuenta como evidencia. Se mide (`urna` en `vigente-consultar`), todavía no se corrige.
+## Resultados y límites
 
-## Licencia
+En el [piloto de la fase XIV](experimentos/fases-xi-xiv/arandu-xiv/INFORME.md), la política discreta y Qwen sin memoria resolvieron 13 de 15 tareas sintéticas. La política discreta usó un 32,1 % menos de tokens y resolvió cuatro tareas sin inferencia. Ninguna alternativa cumplió todos los criterios para sustituir a HYBRID. Falta medir el efecto sostenido en proyectos reales.
 
-Apache-2.0. Ver [`LICENSE`](LICENSE) y [`NOTICE`](NOTICE).
+Podés [comprobar los resultados sin descargar modelos](experimentos/fases-xi-xiv/README.md), consultar el [diseño histórico](docs/diseno/README.md) o [contribuir](CONTRIBUTING.md).
+
+Licencia [Apache-2.0](LICENSE) · [Avisos](NOTICE)
