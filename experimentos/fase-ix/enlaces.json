@@ -1,0 +1,1 @@
+[{"0code": false, "0fix": true, "1code": true, "1fix": true, "imports": ["str"], "name": "is_uuid", "repo": "b", "source": true, "target": true}, {"0code": false, "0fix": false, "1code": false, "1fix": false, "imports": ["str"], "name": "format_int_list", "repo": "b", "source": true, "target": true}]
